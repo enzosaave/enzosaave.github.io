@@ -1,504 +1,623 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Enzo A. Saavedra — Astrophysicist</title>
-<meta name="description" content="Enzo A. Saavedra, PhD candidate at the Instituto de Astrofísica de Canarias. Research on accretion, X-ray binaries and ultraluminous X-ray sources."/>
-<meta name="author" content="Enzo A. Saavedra"/>
-<meta name="color-scheme" content="light dark"/>
-<meta name="theme-color" content="#ffffff"/>
-<!-- Add your public URL here and in og:url once the site is live. -->
-<!-- <link rel="canonical" href="https://YOUR-DOMAIN/"/> -->
-<meta property="og:title" content="Enzo A. Saavedra — Astrophysicist"/>
-<meta property="og:description" content="Accreting compact objects. Infrared, optical and X-ray observations. PhD candidate at IAC, Tenerife."/>
-<meta property="og:type" content="profile"/>
-<meta property="og:site_name" content="Enzo A. Saavedra"/>
-<meta name="twitter:card" content="summary"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ff6a00'/%3E%3C/svg%3E"/>
-<script>
-  document.documentElement.classList.add('js');
-  try { const t = localStorage.getItem('enzo-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}
-</script>
-<style>
-    /*
-      One stylesheet, one palette. No font, icon or framework dependencies.
-      Orange has one meaning on this page: hot, active or yours — the accretion flow
-      in the diagram, first-author papers, PI roles and the current selection.
-      The contact block is the one place where orange becomes a surface.
-    */
-    :root {
-      color-scheme: light;
-      --paper: #ffffff;
-      --ink: #161616;
-      --muted: #6b6b6b;
-      --line: #e4e4e4;
-      --tint: #f6f6f5;
-      --hot: #ff6a00;          /* graphic accent: strokes, rules, markers */
-      --hot-text: #c44b00;     /* accent for text on paper (4.8:1) */
-      --sans: "Helvetica Neue", Helvetica, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-      --edge: clamp(20px, 5vw, 72px);
-      --max: 1120px;
-      --rail: 150px;
-      --gap: clamp(32px, 5.5vw, 72px);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enzo A. Saavedra — Astrophysicist</title>
+  <meta name="description" content="Enzo A. Saavedra, PhD candidate at the Instituto de Astrofísica de Canarias in Tenerife. Research on accretion onto black holes and neutron stars in X-ray binaries.">
+  <meta name="author" content="Enzo A. Saavedra">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Enzo A. Saavedra — Astrophysicist">
+  <meta property="og:description" content="I study accretion in X-ray binaries using infrared, optical and X-ray observations. I’m a PhD candidate at the Instituto de Astrofísica de Canarias in Tenerife.">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Enzo A. Saavedra">
+  <meta property="og:image" content="GTC-Teide.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/disc.svg">
+  <link rel="preload" href="fonts/sans-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/profile6.webp" as="image" type="image/webp">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const t = localStorage.getItem('enzo-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+    if (!document.documentElement.dataset.theme) {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #101010;
-      --ink: #f1f1ef;
-      --muted: #a3a3a0;
-      --line: #2a2a2a;
-      --tint: #1a1a1a;
-      --hot: #ff7a1a;
-      --hot-text: #ff8a33;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --paper: #101010; --ink: #f1f1ef; --muted: #a3a3a0; --line: #2a2a2a;
-        --tint: #1a1a1a; --hot: #ff7a1a; --hot-text: #ff8a33;
-      }
-      :root:not([data-theme="light"]) .binary-diagram .core { fill: #000; stroke: var(--ink); stroke-width: 1.2; }
-    }
+  </script>
+  <style>
+@font-face{font-family:'DM Sans';src:url('fonts/sans.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/sans-bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url('fonts/caveat.woff') format('woff');font-weight:400;font-display:swap}
 
-    /* Base */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font: 17px/1.65 var(--sans); letter-spacing: -.005em;
-      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-    }
-    h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
-    ul, ol { padding: 0; list-style: none; }
-    h1, h2, h3 { font-weight: 500; }
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-    a:hover { color: var(--hot-text); }
-    button, input, select { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
-    ::selection { background: var(--hot); color: #fff; }
-    [hidden] { display: none !important; }
-    svg { display: block; max-width: 100%; }
-    small { font-size: inherit; }
-    .num { font-variant-numeric: tabular-nums; }
-    .wrap { width: min(var(--max), calc(100% - var(--edge) * 2)); margin-inline: auto; }
-    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .skip { position: fixed; top: -80px; left: 16px; z-index: 100; padding: 10px 16px; background: var(--ink); color: var(--paper); }
-    .skip:focus { top: 12px; }
+:root {
+  color-scheme:light;
+  --bg:#fff;--ink:#171716;--copy:#353535;--soft:#656565;--rule:#e1e1df;
+  --field:var(--bg);--tint:#f6f6f5;--hot:#ff6814;--accent:#bc4600;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:var(--sans);
+  --edge:clamp(1.3rem,6.6vw,6.25rem);
+  --nav-height:4.5rem;
+  --section-pad:clamp(3.75rem,6.7vw,5.75rem);
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#111;--ink:#f7f7f4;--copy:#d4d4d0;--soft:#aba9a6;--rule:#333331;
+  --tint:#1d1d1b;--hot:#ff761e;--accent:#ff8f46;
+}
+*,*::after,*::before {box-sizing:border-box}
+html {scroll-padding-top:var(--nav-height); -webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,figure,p,ul,ol,dl,dd {margin:0}
+body {font:400 1rem/1.6 var(--sans); background:var(--bg);color:var(--ink); text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
+a {color:inherit;text-decoration:none}
+button,select,input {font:inherit;color:inherit;background:none;border:none;padding:0}
+ul,ol {list-style:none;padding:0}
+button,summary,select {cursor:pointer}
+a,button,summary {-webkit-tap-highlight-color:transparent}
+summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+button {line-height:1.28}
+a,button,summary {transition:color .18s,background-color .18s,border-color .18s}
+:focus-visible {outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
+::selection {background:#ffd8b9;color:#171716}
+[hidden],.sprite {display:none!important}
+img,svg {display:block}
+.icon {flex:none;width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.icon-button {display:grid;place-items:center;min-height:44px;min-width:44px}
+.icon-plus {transition:transform .2s ease}
+details[open]>summary>.icon-plus {transform:rotate(45deg)}
+.sr-only,.skip:not(:focus) {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;padding:0;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {position:fixed;z-index:20;top:1rem;left:1rem;padding:.7rem 1rem;background:var(--bg)}
 
-    /* Shared small type: one size, sentence case, no tracking tricks */
-    .meta, .rail, .filter-label, .result-count, .paper-year, .paper-meta, .paper-links,
-    .authors, .figure-note, .timeline-date, .stay-year, .stay-duration, .talk-kind,
-    .talk-meta, .roles-note, .observing-table thead th {
-      font-size: 14px; line-height: 1.55; color: var(--muted);
-    }
-    .text-link {
-      display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
-      font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--line);
-    }
-    .text-link:hover { border-color: var(--hot); color: var(--ink); }
-    .arrow { font-family: Arial, sans-serif; }
+.wrap {width:min(calc(100% - var(--edge)*2),70rem);margin-inline:auto}
+h1,h2,h3,h4 {line-height:1.08;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
+h2 {font-size:clamp(2.45rem,4vw,3.55rem)}
+h3 {font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.18;letter-spacing:-.038em}
+h4 {font-size:1.03rem;letter-spacing:-.018em}
+p {text-wrap:pretty}
+.text-link {display:inline-flex;align-items:center;gap:.45rem;min-height:2.7rem;color:var(--ink);font-size:.98rem;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#aaa;text-underline-offset:.36em}
+a:hover,.text-link:hover,button:hover {color:var(--accent);text-decoration-color:var(--hot)}
 
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--paper) 92%, transparent);
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .header-inner { display: flex; align-items: center; gap: 24px; min-height: 64px; }
-    .wordmark { margin-right: auto; font-size: 15px; font-weight: 600; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
-    .wordmark:hover { color: var(--ink); }
-    .nav { display: flex; gap: 26px; }
-    .nav a { font-size: 14px; color: var(--muted); text-decoration: none; padding-block: 10px; position: relative; }
-    .nav a:hover { color: var(--ink); }
-    .nav a[aria-current] { color: var(--ink); }
-    .nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--hot); }
-    .theme-button { display: none; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; }
-    .js .theme-button { display: grid; }
-    .theme-symbol { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-    .menu-toggle { display: none; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: 14px; }
+/* Navigation */
+.site-header {position:sticky;z-index:10;top:0;background:var(--bg);border-bottom:1px solid var(--rule)}
+.masthead {min-height:var(--nav-height);display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.9rem)}
+.wordmark {display:inline-flex;align-items:center;gap:.65rem;font-size:1.05rem;font-weight:700;letter-spacing:-.035em;margin-right:auto;white-space:nowrap}
+.wordmark::before {content:"";display:block;width:.68rem;height:.68rem;background:var(--hot);border-radius:50%}
+#navigation {display:flex;align-items:center;gap:clamp(1.35rem,2.35vw,2.15rem)}
+#navigation a {display:flex;align-items:center;min-height:44px;color:var(--soft);font-size:.94rem;position:relative;letter-spacing:-.01em;white-space:nowrap}
+#navigation a:hover,#navigation a[aria-current] {color:var(--ink)}
+#navigation a::after {content:"";position:absolute;inset:auto 0 .28rem;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:left}
+#navigation a:is([aria-current],:hover,:focus-visible)::after {transform:scaleX(1)}
+.tools,.languages {display:flex;align-items:center}
+.tools {order:2;gap:.82rem;margin-right:-.75rem}
+.tools::before {content:"";width:1px;height:1.1rem;background:var(--rule);margin-right:.5rem}
+.languages {gap:.18rem}
+.languages button {font-size:.875rem;min-height:44px;min-width:1.72rem;color:var(--soft)}
+.languages button[aria-pressed=true] {font-weight:700;color:var(--ink)}
+.languages button:hover {color:var(--accent)}
+.languages span {font-size:.82rem;color:#949491}
+.theme-switch span {width:1.1rem;height:1.1rem;border-radius:50%;border:1.6px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+[data-theme=dark] .theme-switch span {transform:rotate(180deg)}
+.mobile-menu,.mobile-menu[aria-expanded=true] .icon-menu,.mobile-menu[aria-expanded=false] .icon-close {display:none}
 
-    /* Hero: name and portrait side by side */
-    .hero { padding: clamp(44px, 7vw, 88px) 0 clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line); }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
-      grid-template-areas: "name photo" "text photo"; column-gap: var(--gap); row-gap: clamp(28px, 4vw, 48px);
-      align-items: end;
-    }
-    .no-photo .hero-grid { grid-template-columns: 1fr; grid-template-areas: "name" "text"; }
-    h1 {
-      grid-area: name; align-self: end;
-      font-size: clamp(60px, 10.5vw, 136px); line-height: .9; font-weight: 600;
-      letter-spacing: -.05em; margin-left: -.05em;
-    }
-    h1 span { display: block; }
-    .hero-photo { grid-area: photo; display: flex; flex-direction: column; align-self: stretch; }
-    .hero-photo-frame { position: relative; flex: 1; }
-    .hero-photo img {
-      display: block; width: 100%; height: 100%; min-height: 100%; aspect-ratio: 4 / 5;
-      object-fit: cover; object-position: 50% 30%; background: var(--tint);
-    }
-    /* The favicon's orange disc, reused as a quiet signature on the portrait */
-    .hero-photo-frame::after {
-      content: ''; position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px;
-      border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 6px var(--paper);
-    }
-    .hero-photo figcaption { margin-top: 18px; max-width: 30ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
-    .hero-text { grid-area: text; }
-    .intro { font-size: clamp(23px, 2.5vw, 30px); line-height: 1.3; letter-spacing: -.03em; max-width: 24ch; }
-    .hero-description { margin-top: 16px; max-width: 50ch; color: var(--muted); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; }
+/* Profile */
+.hero {display:grid;grid-template-columns: minmax(0,1fr) 36%;grid-template-areas:"name portrait" "intro portrait";row-gap:clamp(1.8rem,2.7vw,2.55rem);column-gap:7%;padding-block:clamp(3rem,6.25vw,5.6rem)}
+h1 {grid-area:name;position:relative;align-self:end;font-size:clamp(5rem,10vw,8.15rem);line-height:.91;letter-spacing:-.061em;margin-left:-.052em}
+.crux {position:absolute;width:.88em;height:auto;left:3.52em;top:-.04em}
+.star-traces {opacity:.45}
+.crux .twinkle {transform-box:fill-box;transform-origin:center}
+.surname {white-space:nowrap}
+.full-stop {position:relative;display:inline-block;width:.50em;height:.22em;margin-left:.016em;vertical-align:baseline}
+.full-stop svg {position:absolute;width:100%;height:auto;overflow:visible;left:0;top:50%;transform:translateY(-50%)}
+.hero-copy {grid-area:intro;align-self:start}
+.intro {max-width:18.4em;font-size:clamp(1.45rem,2.25vw,1.9rem);line-height:1.3;letter-spacing:-.034em;text-wrap:balance}
+.bio {margin-top:1.05rem;color:var(--soft);font-size:clamp(1rem,1.44vw,1.125rem);line-height:1.55;max-width:26em;letter-spacing:-.008em;text-wrap:balance}
+.actions {display:flex;flex-wrap:wrap;gap:.15rem clamp(1.25rem,2.55vw,2.25rem);margin-top:1.24rem}
+.actions .text-link {position:relative;font-weight:700;letter-spacing:-.018em;text-decoration:none}
+.actions .text-link::after {content:"";position:absolute;bottom:.49rem;inset-inline:0;height:2px;background:var(--hot);transform-origin:0 100%}
+.portrait {grid-area:portrait;align-self:center}
+.portrait-frame {position:relative;width:100%;aspect-ratio: .905;overflow:hidden;background:var(--tint)}
+.portrait img {position:absolute;width:112%;height:112%;bottom:0;left:-3.7%;object-fit:cover;object-position:46% 100%}
+figcaption {line-height:1.52;color:var(--soft);font-size:.89rem;margin-top:.85rem;letter-spacing:-.008em}
+.portrait figcaption {display:flex;align-items:center;justify-content:center;gap:.45em;font:400 clamp(1.3rem,2.1vw,1.72rem)/1.16 Caveat,var(--sans);color:var(--copy);letter-spacing:0;text-wrap:balance;transform:rotate(-1.5deg)}
+.mate {width:1.42em;flex:none;transform-origin:50% 88%}
+.mate-note {text-align:center;line-height:1.08}
+.mate-note span {display:block}
 
-    /* One orchestrated entrance, on load only */
-    @media (prefers-reduced-motion: no-preference) {
-      .js h1 span { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
-      .js h1 span + span { animation-delay: .08s; }
-      .js .hero-photo img { animation: unveil 1.1s cubic-bezier(.6, 0, .2, 1) .1s both; }
-      .js .hero-photo-frame::after { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) .95s both; }
-      .js .hero-text, .js .hero-photo figcaption { animation: fade .8s ease .35s both; }
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(.3em); } }
-    @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes pop { from { transform: scale(0); } }
-    @keyframes fade { from { opacity: 0; } }
+/* The marginal labels follow the reader down longer sections. */
+.section {display:grid;grid-template-columns:14.5% minmax(0,1fr);column-gap:5%;padding-block:var(--section-pad);border-top:1px solid var(--rule)}
+.section-label {align-self:start;position:sticky;top:calc(var(--nav-height) + 1.2rem);padding-top:.87rem;font-size:.94rem}
+.rail {font-size:.94rem;letter-spacing:-.01em;color:var(--soft);line-height:1.5;font-weight:400}
+.years-note {display:block;margin-top:.2rem;font-size:.88rem;color:var(--soft)}
+.about-copy p,.research-copy p,.result p:not(.overline,.citation) {max-width:63ch;margin-top:1.4rem;line-height:1.62;font-size:clamp(1.04rem,1.5vw,1.2rem);letter-spacing:-.01em;color:var(--copy)}
+.about-copy p+p,.research-copy p+p {margin-top:.9rem}
+.about-links {margin-top:1.22rem}
+.background-folds {margin-top:2.2rem}
+.fold,.facility {border-top:1px solid var(--rule)}
+.fold:last-child,.facility:last-child {border-bottom:1px solid var(--rule)}
+.fold>summary {padding:1rem 0;font-size:1.1rem}
+summary:hover,summary>.icon-plus, .fold[open]>summary,.component[open] summary {color:var(--accent)}
+.fold ul,.fold ol {padding:.2rem 0 1.45rem;color:var(--copy)}
+.timeline li,.stay-list li,.talk-list li {display:grid;grid-template-columns:8.2rem 1fr;gap:1.4rem}
+.stay-list li {grid-template-columns:4rem 1fr auto}
+.fold li+li {margin-top:.95rem}
+.fold h4,.stay-place,.talk-title {line-height:1.4;color:var(--ink);font-weight:700}
+.fold p,.fold small {display:block;line-height:1.46;color:var(--soft);font-size:.94rem;margin-top:.32rem;font-weight:400}
+.timeline-date,.stay-year,.talk-kind,.stay-duration {color:var(--soft);font-size:.9rem}
+.timeline-date,.stay-year {font-family:var(--mono)}
+.teaching-place strong {display:block;color:var(--ink)}
+.fold .course-list {margin:.75rem 0 .45rem 1.2rem;list-style:disc}
+.fold .course-list li {margin:.15rem 0}
 
-    /* Sections */
-    .section { padding-block: clamp(64px, 9vw, 112px); border-bottom: 1px solid var(--line); }
-    .section-layout { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--gap); }
-    .rail { position: sticky; top: 92px; align-self: start; padding-top: 12px; }
-    h2 { font-size: clamp(36px, 4.8vw, 58px); line-height: 1.04; letter-spacing: -.05em; max-width: 16ch; }
-    .section-intro { margin-top: 20px; max-width: 60ch; color: var(--muted); }
 
-    /* Research */
-    .research-intro { margin-top: 24px; max-width: 62ch; }
-    .research-intro p + p { margin-top: 12px; }
-    .bands { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px; border-top: 1px solid var(--line); }
-    .bands div { padding: 16px 20px 0 0; }
-    .bands div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-    .bands dt { font-size: 15px; font-weight: 600; }
-    .bands dd { font-size: 14px; color: var(--muted); margin-top: 4px; }
-    .research-module { margin-top: 56px; border-top: 2px solid var(--ink); }
-    .research-feature {
-      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .75fr);
-      gap: var(--gap); align-items: center; padding-block: 24px 28px;
-    }
-    .binary-diagram { width: 100%; height: auto; color: var(--ink); }
-    .binary-diagram .line { stroke: currentColor; fill: none; stroke-width: 1.15; }
-    .binary-diagram .soft { opacity: .32; }
-    .binary-diagram .hot { stroke: var(--hot); }
-    .binary-diagram .surface { fill: var(--paper); }
-    .binary-diagram .donor { fill: var(--tint); }
-    .binary-diagram .dot { fill: var(--hot); }
-    .binary-diagram .core { fill: var(--ink); }
-    :root[data-theme="dark"] .binary-diagram .core { fill: #000; stroke: var(--ink); stroke-width: 1.2; }
-    .binary-diagram text { font: 12px var(--sans); fill: var(--muted); letter-spacing: 0; }
-    .binary-diagram .flow { fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-dasharray: 1.5 6; }
-    .binary-diagram .precess { transform-box: view-box; transform-origin: 194px 199px; }
-    .binary-diagram [data-part] { transition: opacity .25s ease; }
-    .binary-diagram[data-active] [data-part] { opacity: .14; }
-    .binary-diagram[data-active="donor"] [data-part="donor"], .binary-diagram[data-active="stream"] [data-part="stream"],
-    .binary-diagram[data-active="impact"] [data-part="impact"], .binary-diagram[data-active="disc"] [data-part="disc"],
-    .binary-diagram[data-active="hot"] [data-part="hot"], .binary-diagram[data-active="bh"] [data-part="bh"],
-    .binary-diagram[data-active="jet"] [data-part="jet"] { opacity: 1; }
-    .binary-diagram[data-active="impact"] [data-part="impact"] { transform-box: fill-box; transform-origin: center; transform: scale(2.2); }
-    .binary-diagram[data-active] text[data-part] { font-weight: 600; }
-    @media (prefers-reduced-motion: no-preference) {
-      .binary-diagram .flow { animation: flow 1.1s linear infinite; }
-      .binary-diagram .precess { animation: precess 6s ease-in-out infinite alternate; }
-    }
-    @keyframes flow { to { stroke-dashoffset: -15; } }
-    @keyframes precess { from { transform: rotate(-8deg); } to { transform: rotate(9deg); } }
-    .figure-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); max-width: 56ch; }
-    .figure-note strong { color: var(--ink); font-weight: 500; }
-    .research-result { max-width: 38ch; }
-    .research-result h3 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -.04em; margin-top: 8px; }
-    .research-result p:not(.meta) { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.7; }
-    .research-result .meta { margin-top: 14px; }
-    .research-result .text-link { margin-top: 10px; }
-    .glossary { border-top: 1px solid var(--line); }
-    .glossary > summary {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 18px 0; font-size: 18px; cursor: pointer; list-style: none;
-    }
-    .glossary > summary small { display: block; font-size: 14px; color: var(--muted); }
-    .glossary > summary::-webkit-details-marker, .component > summary::-webkit-details-marker { display: none; }
-    .glossary-grid { padding-bottom: 20px; columns: 2; column-gap: var(--gap); }
-    .component { break-inside: avoid; padding: 10px 0; border-top: 1px solid var(--line); }
-    .component > summary { font-size: 15px; cursor: pointer; list-style: none; }
-    .component > summary:hover, .component[open] > summary { color: var(--hot-text); }
-    .component > summary::before { content: '+'; display: inline-block; width: 18px; color: var(--hot-text); }
-    .component[open] > summary::before { content: '−'; }
-    .component p { margin: 8px 0 4px 18px; font-size: 15px; line-height: 1.7; color: var(--muted); }
-    .expand { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
-    .expand::before, .expand::after { content: ''; position: absolute; top: 6.5px; left: 1px; width: 12px; height: 1.5px; background: currentColor; }
-    .expand::after { transform: rotate(90deg); transition: transform .2s; }
-    details[open] > summary .expand::after { transform: rotate(0); }
+/* Research */
+.bands {display:grid;grid-template-columns:1fr 1.25fr 1.5fr;gap:1rem;margin:2.2rem 0 2.8rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.bands div+div {border-left:1px solid var(--rule);padding-left:1.5rem}
+.bands dt {display:flex;align-items:center;gap:.62rem;font-size:1rem;font-weight:700}
+.bands dt svg {width:2.3rem;height:auto;flex:none;overflow:hidden;stroke:var(--hot);fill:none;stroke-width:1.8}
+.bands dd {color:var(--soft);font-size:.95rem;line-height:1.5;margin-top:.15rem}
+.section-body:has(.research-grid) {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:0 6%;align-items:start}
+.research-grid {display:contents}
+.research-copy,.glossary {grid-column:1/-1}
+.diagram-panel,.result {border-top:1px solid var(--rule)}
+.research-plate {padding:.5rem 0 1.35rem}
+.binary-diagram {width:100%;height:auto;color:var(--ink);overflow:visible}
+.binary-diagram .line {stroke:currentColor;fill:none;stroke-width:1.28;stroke-linejoin:round}
+.binary-diagram .soft {opacity:.42}
+.binary-diagram .hot {stroke:var(--hot)}
+.binary-diagram .surface {fill:var(--bg)}
+.binary-diagram .donor {fill:var(--tint)}
+.binary-diagram .dot {fill:var(--accent)}
+.binary-diagram .core {fill:#090909;stroke:var(--ink);stroke-width:1.6}
+.binary-diagram text {font:400 15px var(--sans);fill:var(--copy)}
+.binary-diagram .flow {fill:none;stroke:var(--field);stroke-width:2.6;stroke-dasharray:1.5 6}
+.binary-diagram .precess {transform-box:view-box;transform-origin:194px 199px}
+.binary-diagram [data-part] {transition:opacity .2s;cursor:pointer}
+.binary-diagram .faded {opacity:.18}
+.binary-diagram[data-active=impact] [data-part=impact] {transform-box:fill-box;transform-origin:center;transform:scale(2.3)}
 
-    /* Publications */
-    .heading-row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
-    .heading-row > span { font-size: 14px; color: var(--muted); white-space: nowrap; }
-    .publication-tools { display: none; margin-top: 36px; }
-    .js .publication-tools { display: block; }
-    .filter-top { display: flex; gap: 20px; align-items: end; }
-    .search-field, .role-field { display: flex; flex-direction: column; gap: 4px; }
-    .search-field { flex: 1; min-width: 0; }
-    .role-field { min-width: 180px; }
-    input[type="search"], select {
-      width: 100%; min-height: 46px; padding: 8px 0; font-size: 16px;
-      border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent;
-    }
-    select { padding-right: 24px; }
-    select option { background: var(--paper); color: var(--ink); }
-    input::placeholder { color: var(--muted); opacity: 1; }
-    .year-filters { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 14px; }
-    .year-filters button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .year-filters button:hover { color: var(--ink); }
-    .year-filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--hot); }
-    .result-count { margin-top: 18px; }
-    .paper-list { margin-top: 12px; border-top: 2px solid var(--ink); }
-    .js .paper-list { margin-top: 10px; }
-    .paper { display: grid; grid-template-columns: 84px minmax(0, 1fr) 116px; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
-    .paper:first-child { border-top: 0; }
-    .paper.is-year-start:not(:first-child) { border-top-color: var(--muted); }
-    .js .paper:not(.is-year-start) .paper-year { visibility: hidden; }
-    .paper-year { color: var(--ink); font-size: 24px; line-height: 1.1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-    .paper h3 { font-size: 19px; line-height: 1.4; letter-spacing: -.02em; }
-    .paper h3 a { text-decoration: none; }
-    .paper h3 a:hover { text-decoration: underline; color: var(--ink); text-decoration-color: var(--hot); }
-    .paper-meta { margin-top: 6px; }
-    .authorship { margin-left: 12px; white-space: nowrap; }
-    .authorship.is-first { color: var(--hot-text); font-weight: 500; }
-    .authors { margin-top: 4px; }
-    .authors b { color: var(--ink); font-weight: 600; }
-    .paper-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-    .paper-links a { display: inline-flex; align-items: center; gap: 4px; padding: 3px 0; text-decoration: none; white-space: nowrap; }
-    .paper-links a:hover { text-decoration: underline; }
-    .paper-links .accent { color: var(--hot-text); }
-    .empty-state { padding: 28px 0; color: var(--muted); }
-    .reset-filters { display: block; padding: 10px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
-    .all-records { margin-top: 28px; }
+.figure-note {font-size:.9rem;max-width:54ch}
+.glossary {border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.glossary>summary {padding:1rem 0}
+.glossary-grid {padding-bottom:1rem}
+.component summary {justify-content:start;gap:.8rem;padding:.6rem 0;font-size:1rem}
+.component summary::before {content:"+";font:1.12rem var(--mono);color:var(--accent)}
+.component[open] summary::before {content:"−"}
+.component p {color:var(--copy);margin:0 0 .85rem 1.48rem}
 
-    /* Observing */
-    .observing-summary { margin-top: 20px; max-width: 60ch; font-size: 20px; line-height: 1.45; letter-spacing: -.02em; }
-    .observing-summary strong { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--hot-text); }
-    .observing-table { width: 100%; margin-top: 40px; border-collapse: collapse; text-align: left; font-size: 16px; }
-    .observing-table thead th { font-weight: 400; padding: 0 16px 10px 0; border-bottom: 2px solid var(--ink); }
-    .observing-table td, .observing-table tbody th { padding: 11px 16px 11px 0; vertical-align: top; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-    .observing-table tbody th { font-weight: 600; width: 26%; }
-    .observing-table tbody th small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
-    .observing-table tbody + tbody tr:first-child > * { border-top-color: var(--muted); }
-    .observing-table tbody tr:not(:first-child) th { border-top-color: transparent; }
-    .observing-table .role { text-align: right; padding-right: 0; white-space: nowrap; width: 64px; }
-    .observing-table thead .role { text-align: right; padding-right: 0; }
-    .observing-table .time { width: 26%; }
-    .role.is-pi { color: var(--hot-text); font-weight: 600; }
-    .observation-note { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-    .roles-note { margin-top: 18px; }
+.result {padding-top:2.25rem}
+.overline,.citation {color:var(--soft);font-size:.91rem;line-height:1.5;margin-bottom:1rem}
+.result p:not(.overline,.citation) {margin:1rem 0;font-size:1.04rem}
+.citation {margin:1.2rem 0 .4rem}
+/* Publication archive */
+.section-heading,.result-meta,.observation-tools {display:flex;justify-content:space-between;align-items:center;gap:1.55rem}
+.section-heading {margin:0 0 2.5rem;align-items:flex-end}
+.section-heading a {flex:none}
+.pub-tools {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.search,.select {display:flex;align-items:center;min-height:3.2rem;background:var(--field);border:1px solid var(--rule);position:relative;border-radius:.2rem}
+.search {flex:1;min-width:16.5rem}
+.search:focus-within,.select:focus-within {outline:1.5px solid var(--accent)}
+.search input,.select select {font-size:1rem;line-height:1.35;outline:0;min-height:3.15rem;min-width:0;padding:0 1rem 0 2.9rem}
+.search input {width:100%}
+.search input::placeholder {color:var(--soft);opacity:1}
+.select select {padding:0 2.9rem 0 1rem;appearance:none;width:100%}
+.select option {background:var(--field);color:var(--ink)}
+.search .icon,.select .icon {position:absolute;color:var(--soft);pointer-events:none}
+.search .icon {left:1.05rem}
+.select .icon {right:.92rem;width:1rem}
+.years {width:100%;display:flex;flex-wrap:wrap;gap:clamp(.24rem,1vw,.8rem)}
+.years button {position:relative;padding:.68rem .78rem;color:var(--copy);font-size:.96rem;min-height:2.65rem;white-space:nowrap}
+.years button:first-child {padding-left:0}
+.years button::after {content:attr(data-count);vertical-align:super;font-size:.81rem;padding-left:.25em;color:var(--soft);font-variant-numeric:tabular-nums}
+.years button:hover,.years button[aria-pressed=true]::after {color:var(--accent)}
+.years button[aria-pressed=true] {color:var(--ink)}
+.years button[aria-pressed=true]::before {position:absolute;content:"";bottom:.27rem;height:2px;inset-inline:.78rem;background:var(--hot);transform-origin:left}
+.years button:first-child::before {left:0}
+.result-meta {font-size:.9rem;min-height:3.8rem;color:var(--soft)}
+.clear-filters {font-size:.9rem;flex:none}
+.paper {display:grid;grid-template-columns:4rem minmax(0,1fr) 9rem;gap:1.4rem;align-items:start;padding-block:1.4rem;border-top:1px solid var(--rule)}
+.paper-list {border-bottom:1px solid var(--rule)}
+.paper-date {font:1rem var(--mono);color:var(--soft);padding-top:.23rem}
+.year-start .paper-date {color:var(--accent);font-weight:700}
+.paper h3 {font:700 clamp(1.1rem,1.48vw,1.3rem)/1.32 var(--sans);letter-spacing:-.025em;text-wrap:pretty}
+.paper h3 a:hover,.paper-links a:hover,.paper[data-role=first] .authorship {color:var(--accent)}
+.paper-info {display:flex;align-items:baseline;gap:.4rem 1rem;color:var(--soft);margin-top:.55rem;flex-wrap:wrap;font-size:.95rem}
+.authorship {font-size:.91rem;position:relative}
+.authorship::before {content:"·";margin-right:1rem;color:var(--soft)}
+.authors {color:var(--copy);margin-top:.3rem}
+.authors summary {gap:.4rem;min-height:1.85rem;width:fit-content;font-size:.94rem}
+.authors .icon {width:1rem}
+.authors[open] .icon {transform:rotate(180deg)}
+.authors p {margin:.3rem 0 .35rem;font-size:1rem}
+.authors b {color:var(--ink)}
+.paper-links {display:flex;align-items:center;gap:.4rem 1.15rem;flex-wrap:wrap;justify-content:flex-end;color:var(--copy);font-size:.94rem}
+.paper-links a {min-height:2.2rem;text-decoration:underline;text-underline-offset:.35rem;text-decoration-color:var(--soft)}
+.empty {padding-block:3rem;color:var(--soft);text-align:center}
 
-    /* About */
-    .about-grid { margin-top: 28px; }
-    .about-text { max-width: 60ch; font-size: 18px; line-height: 1.75; }
-    .about-text p + p { margin-top: 14px; }
-    .cv-block { margin-top: 56px; }
-    .cv-block > h3, .activity-grid h3 { font-size: 15px; font-weight: 600; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-    .timeline li, .stay-list li {
-      display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 20px;
-      padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline;
-    }
-    .timeline h4, .stay-place { font-size: 17px; font-weight: 500; line-height: 1.45; margin: 0; }
-    .timeline p, .stay-place small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 2px; }
-    .timeline-date, .stay-year { font-variant-numeric: tabular-nums; }
-    .stay-duration { white-space: nowrap; }
-    .activity-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--gap); margin-top: 56px; }
-    .talk-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .talk-kind { padding-top: 2px; }
-    .talk-title { font-size: 16px; line-height: 1.45; }
-    .talk-meta { display: block; margin-top: 2px; }
-    .teaching-place { padding: 14px 0 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-    .teaching-place strong { display: block; color: var(--ink); font-weight: 500; font-size: 16px; }
-    .course-list li { padding: 6px 0; font-size: 16px; border-top: 1px solid var(--line); }
-    .print-profile { display: none; margin-top: 40px; }
-    .js .print-profile { display: inline-flex; }
-    button.text-link { padding: 0; border-width: 0 0 1px; background: none; }
+/* Telescope time */
+.section-intro {max-width:45em}
+.observing-summary {display:grid;grid-template-columns:repeat(4,1fr);margin:3.2rem 0 4.2rem}
+.observing-summary>div {display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;gap:.65rem}
+.observing-summary>div+div {border-left:1px solid var(--rule);padding-left:clamp(1.1rem,2vw,2rem)}
+.observing-summary dd {font:400 clamp(2.5rem,3.8vw,3.6rem)/1 var(--sans);letter-spacing:-.055em;color:var(--ink)}
+.observing-summary dt {color:var(--copy)}
+.observation-tools {margin-bottom:1.55rem}
+.observation-tools h3 {font-size:clamp(1.4rem,2.05vw,1.75rem)}
+.view-all {flex:none}
+.facility summary {display:grid;grid-template-columns:1.3fr 1fr 1fr auto;padding:1.22rem 0}
+.facility-name {font-size:1.08rem;font-weight:700;line-height:1.24}
+.wavelength,.programme-count {font-size:.94rem;color:var(--soft)}
+.programme-count {text-align:right;margin-right:2rem}
+.facility table {border-collapse:collapse;table-layout:fixed;width:100%;margin-bottom:1.3rem;background:var(--bg);text-align:left;border-radius:0;overflow:hidden}
+.facility tr+tr {border-top:1px solid var(--rule)}
+.facility td,.facility th {padding:.72rem 1.3rem;font-weight:400;line-height:1.5}
+.facility thead th {font-size:.88rem;color:var(--soft);background:var(--tint)}
+.facility th:first-child {width:49%}
+.facility tr>:last-child {width:17%;text-align:right}
+.facility small {display:block;max-width:28rem;color:var(--soft);font-size:.88rem}
+.instrument {text-decoration:underline;text-decoration-color:var(--hot);text-decoration-color:color-mix(in srgb,var(--hot) 72%,var(--rule));text-decoration-thickness:1px;text-underline-offset:.19em}
+.instrument:is(:hover,:focus-visible) {text-decoration-color:currentColor;color:var(--accent)}
+.facility:has(.facility-guide) table {margin-bottom:0}
+.facility-guide {display:inline-flex;gap:.36em;align-items:center;color:var(--accent);font-size:.91rem;padding:.8rem 0 1.15rem}
+.facility-guide .icon {height:.96em;width:.96em;stroke-width:2}
+.facility-guide:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.24em}
+.is-pi {color:var(--accent)}
+.notes {margin-top:1.65rem;font-size:.94rem;color:var(--soft);max-width:83ch}
 
-    /* Contact: the one orange surface on the page (black on #ff6a00 is 6.4:1 in both themes) */
-    .contact-section { background: #ff6a00; color: #141414; padding-block: clamp(72px, 10vw, 128px); }
-    .contact-section ::selection { background: #141414; color: #ff6a00; }
-    .contact-section :focus-visible { outline-color: #141414; }
-    .contact-section .rail { color: #141414; opacity: .7; position: static; }
-    .contact-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px var(--gap); align-items: start; }
-    .contact-head { grid-column: 1 / -1; }
-    .contact-body h2 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.02em; font-weight: 500; }
-    .email {
-      display: inline-block; margin-top: 10px; font-size: clamp(36px, 7.4vw, 100px); font-weight: 600;
-      letter-spacing: -.055em; line-height: 1.05; text-decoration: none; border-bottom: 3px solid #141414;
-      overflow-wrap: anywhere;
-    }
-    .email:hover { color: #fff; border-color: #fff; }
-    .contact-location { font-size: 16px; line-height: 1.6; opacity: .78; }
-    .profile-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 8px 0; border-bottom: 1px solid rgba(20, 20, 20, .35); text-decoration: none; font-size: 17px; font-weight: 500; }
-    .profile-links li:first-child a { border-top: 1px solid rgba(20, 20, 20, .35); }
-    .profile-links a:hover { color: #fff; }
-    .profile-links small { display: block; font-size: 13px; font-weight: 400; opacity: .75; }
-    footer { background: #0a0a0a; color: #9a9a97; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 28px; font-size: 14px; }
-    .footer-inner a { text-decoration: none; }
-    .footer-inner a:hover { color: #ff7a1a; }
 
-    /* Tablet */
-    @media (max-width: 1000px) {
-      :root { --rail: 110px; }
-      .research-feature { grid-template-columns: 1fr; }
-      .research-result { max-width: 56ch; }
-      .glossary-grid { columns: 1; }
-    }
+.paper-links {align-items:flex-end;flex-direction:column;gap:.1rem}
+.observatory {margin-top:2.2rem}
+.observatory img {width:100%;height:auto;aspect-ratio:2.8;object-fit:cover;object-position:68% 65%}
+.observing-summary dt {line-height:1.35;font-size:.96rem}
+.observing-summary {margin:2.75rem 0 3.8rem}
 
-    /* Mobile */
-    @media (max-width: 760px) {
-      html { scroll-padding-top: 72px; }
-      body { font-size: 16px; }
-      .header-inner { flex-wrap: wrap; gap: 4px 12px; min-height: 58px; }
-      .js .menu-toggle { display: block; }
-      .nav { flex-basis: 100%; order: 4; flex-wrap: wrap; gap: 4px 22px; padding-bottom: 10px; }
-      .js .nav { display: none; }
-      .js .nav.is-open { display: flex; }
-      .hero-grid { grid-template-columns: 1fr; grid-template-areas: "name" "photo" "text"; row-gap: 28px; }
-      .hero-photo { width: min(72%, 300px); }
-      .rail { position: static; }
-      .intro { font-size: 24px; }
-      .section-layout { grid-template-columns: 1fr; gap: 14px; }
-      .rail { padding-top: 0; }
-      h2 { font-size: clamp(34px, 9vw, 44px); }
-      .bands { grid-template-columns: 1fr; }
-      .bands div, .bands div + div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-      .bands dd { margin-top: 0; }
-      .filter-top { flex-direction: column; align-items: stretch; gap: 14px; }
-      .year-filters { gap: 0 18px; }
-      .paper { grid-template-columns: 1fr; gap: 6px; }
-      .js .paper:not(.is-year-start) .paper-year { display: none; }
-      .paper-year { font-size: 20px; }
-      .paper.is-year-start:not(:first-child) { margin-top: 12px; }
-      .paper-links { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
-      .paper-links a { min-height: 36px; }
-      .binary-diagram text { font-size: 17px; }
-      .paper h3 { font-size: 17px; }
-      .observing-summary { font-size: 18px; }
-      .observing-table, .observing-table tbody, .observing-table tr { display: block; }
-      .observing-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .observing-table tbody { border-top: 2px solid var(--ink); padding-bottom: 8px; }
-      .observing-table tbody + tbody { margin-top: 24px; }
-      .observing-table tbody + tbody tr:first-child > * { border-top-color: transparent; }
-      .observing-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-      .observing-table tbody tr:last-child { border-bottom: 0; }
-      .observing-table td, .observing-table tbody th { padding: 0; border: 0; width: auto; }
-      .observing-table tbody th { grid-column: 1 / -1; padding: 8px 0 6px; font-size: 18px; }
-      .observing-table tbody th small { display: inline; margin-left: 8px; }
-      .observing-table tr:has(th) { padding-top: 0; }
-      .observing-table td:not(.role) { grid-column: 1; }
-      .observing-table .time { color: var(--muted); font-size: 15px; width: auto; }
-      .observing-table .observation-note { display: inline; margin-left: 6px; }
-      .observing-table .role { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: auto; }
-      .observing-table tr:has(th) .role { grid-row: 2 / span 2; }
-      .about-grid { grid-template-columns: 1fr; }
-      .timeline li, .stay-list li { grid-template-columns: 1fr auto; gap: 2px 14px; }
-      .timeline-date, .stay-year { grid-column: 1 / -1; }
-      .activity-grid { grid-template-columns: 1fr; }
-      .talk-list li { grid-template-columns: 1fr; gap: 2px; }
-      .contact-body { grid-template-columns: 1fr; align-items: start; }
-    }
-    @media (max-width: 420px) {
-      .wordmark { font-size: 14px; }
-      h1 { font-size: 17.5vw; }
-    }
+/* Contact */
+.contact-grid {display:grid;grid-template-columns:1.35fr 1fr;gap:6%}
+.email-row {display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;position:relative}
+.email {font-size:clamp(2rem,4.1vw,3.6rem);font-weight:400;line-height:1.2;letter-spacing:-.06em}
+.copy {color:var(--soft)}
+.copy:not(.ok) .icon-check,.copy.ok .icon-copy {display:none}
+.copy-status {position:absolute;bottom:-1.45rem;right:.3rem;color:var(--accent);font-size:.9rem}
+.contact-grid p {color:var(--copy);font-size:1.04rem}
+.contact-grid p.local {margin-top:.4rem;font-size:.94rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.profiles a {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.77rem 0;border-bottom:1px solid var(--rule)}
+.profiles small {font-size:.88rem;color:var(--soft)}
+footer .wrap {border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:.85rem;font-size:.9rem;padding-block:2rem;color:var(--soft)}
+html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {display:none}
+@keyframes flow {to {stroke-dashoffset:-15}}
+@keyframes precess {from {transform:rotate(-8deg)} to {transform:rotate(9deg)}}
+@keyframes revolve {to {stroke-dashoffset:-100}}
+@keyframes trace-stars {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes glint {0%,100% {transform:scale(1)} 40% {transform:scale(.62)} 68% {transform:scale(1.23)}}
+@keyframes select-year {from {transform:scaleX(0)}}
+@keyframes tilt-mate {30% {transform:rotate(-11deg)} 63% {transform:rotate(6deg)}}
+@keyframes wavelength {to {transform:translateX(40px)}}
+@keyframes enter-profile {from {transform:translateY(.55rem);opacity:.4}}
+@keyframes trace-link {0%,100% {transform:scaleX(1)} 45% {transform:scaleX(.04);transform-origin:right} 46% {transform:scaleX(.04);transform-origin:left}}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .satellite {animation:revolve 4.4s linear 1}
+  .star-traces path {stroke-dasharray:1 1;animation:trace-stars 1.15s ease-out both}
+  .star-traces path+path {animation-delay:.21s}
+  .crux .twinkle {animation:glint 1.6s ease-in-out .2s}
+  .crux g:last-child .twinkle {animation-delay:.88s}
+  .years button[aria-pressed=true]::before {animation:select-year .23s ease-out}
+  .facility-guide .icon {transition:transform .2s}
+  .facility-guide:is(:hover,:focus-visible) .icon {transform:translate(.1em,-.1em)}
+  .hero-copy {animation:enter-profile .5s ease-out}
+  .portrait img {transition:transform .68s cubic-bezier(.22,.62,.3,1)}
+  #navigation a::after {transition:transform .24s ease}
+  .theme-switch span {transition:transform .38s}
+  .actions .text-link:is(:hover,:focus-visible)::after {animation:trace-link .52s ease-in-out}
+  .bands>div:is(:hover,:focus-within) path {animation:wavelength 1.65s linear 1}
+  .fold[open]>*:not(summary),.authors[open] p,.facility[open] table {animation:enter-profile .23s ease-out}
+  .binary-diagram .flow {animation:flow 1.35s linear infinite}
+  .binary-diagram .precess {animation:precess 6s ease-in-out infinite alternate}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  h1:hover .satellite {animation-iteration-count:infinite}
+  .crux:hover .twinkle {animation-iteration-count:2}
+  .portrait:hover img {transform:scale(1.025)}
+  .portrait:hover .mate {animation:tilt-mate .72s ease-in-out}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+}
+@media (max-width:1070px) {
+  :root {--edge:5.5vw}
+  .masthead {gap:1.55rem}
+  #navigation {gap:1.28rem}
+  #navigation a {font-size:.91rem}
+  .tools {gap:.6rem}
+  .tools::before {margin-right:.15rem}
+  .section {grid-template-columns:14% minmax(0,1fr);column-gap:4%}
+  .section-label {padding-top:.6rem}
+  .hero {grid-template-columns:minmax(0,1fr) 37%;column-gap:6%}
+  .portrait-frame {aspect-ratio:.86}
+  .paper {grid-template-columns:3rem minmax(0,1fr) 6.7rem;column-gap:1.1rem}
+  .paper-links {text-align:right}
+  .bands {grid-template-columns:.8fr 1.24fr 1.4fr}
+  .bands div+div {padding-left:1rem}
+  .contact-grid {gap:2rem}
+  .profiles small {font-size:.84rem}
+  .binary-diagram text {font-size:17px}
+}
+@media (max-width:920px) {
+  :root {--nav-height:4rem}
+  .mobile-menu {display:grid}
+  .mobile-menu .icon {width:1.4rem;height:1.4rem}
+  .tools {gap:.5rem}
+  .tools::before {display:none}
+  .js #navigation {display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;align-items:stretch;background:var(--bg);padding:.4rem var(--edge) 1.3rem;border-bottom:1px solid var(--rule);max-height:calc(100dvh - var(--nav-height));overflow:auto}
+  .js .menu-open #navigation {display:flex}
+  #navigation a {padding-block:.85rem;font-size:1.1rem;border-top:1px solid var(--rule)}
+  #navigation a[aria-current] {color:var(--accent)}
+  #navigation a::after {display:none}
+  html:not(.js) .masthead {display:block;padding-block:1rem}
+  html:not(.js) #navigation {flex-wrap:wrap;gap:.2rem .8rem}
+  html:not(.js) #navigation a {font-size:.875rem;padding:0;min-height:2rem}
+  html:not(.js) .site-header {position:static}
+  .hero {grid-template-columns:minmax(0,1fr) 39%;column-gap:5%;row-gap:1.6rem}
+  .full-stop {width:.46em}
+  .intro {font-size:1.35rem}
+  .bio {margin-top:.8rem}
+  .actions {margin-top:.8rem}
+  .actions .text-link {font-size:.95rem}
+  .portrait-frame {aspect-ratio:.81}
+  .portrait figcaption {margin-top:.65rem}
+  .section {display:block}
+  .section-label {position:static;padding:0;margin-bottom:1.25rem;display:flex;justify-content:space-between}
+  .rail,.years-note {font-size:.92rem;margin:0}
+  .section-heading {align-items:flex-start;flex-direction:column;gap:.2rem;margin-bottom:1.4rem}
+  .paper {grid-template-columns:3.2rem 1fr;gap:.4rem 1rem}
+  .paper-links {grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:1.2rem;text-align:left}
+  .timeline li,.talk-list li {grid-template-columns:7rem 1fr}
+  .stay-list li {grid-template-columns:3rem 1fr auto;gap:.1rem 1rem}
+  .email-row {gap:.6rem}
+  .email {font-size:4.7vw}
+}
+@media (max-width:740px) {
+  :root {--edge:clamp(1.25rem,6vw,2.4rem);--section-pad:3.5rem}
+  .wrap {max-width:34rem}
+  .hero {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "portrait" "intro";row-gap:1.8rem;padding-block:2.6rem 3.2rem}
+  h1 {font-size:min(18.6vw,7.1rem);letter-spacing:-.061em;line-height:.93}
+  .full-stop {width:.5em}
+  .portrait-frame {aspect-ratio:1.27}
+  .portrait img {width:101%;height:100%;left:-.5%;object-position:center 95%}
+  .portrait figcaption {font-size:clamp(1.3rem,5.75vw,1.6rem);margin-top:.7rem}
+  .intro {font-size:clamp(1.37rem,5.75vw,1.58rem);text-wrap:pretty;max-width:21em}
+  .bio {font-size:1.04rem;line-height:1.55}
+  .actions {margin-top:1rem;gap:.25rem 1.6rem}
+  .section-label {margin-bottom:1rem}
+  h2 {font-size:clamp(2rem,8vw,2.75rem)}
+  .section-body:has(.research-grid) {display:block}
+  .about-copy p,.research-copy p {margin-top:1.1rem;font-size:1.02rem}
+  .bands {grid-template-columns:1fr;gap:0;margin:1.8rem 0 2rem;padding:0}
+  .bands div {display:grid;grid-template-columns:7.6rem 1fr;gap:.65rem;padding:.7rem 0}
+  .bands dt {gap:.4rem;align-self:start}
+  .bands dt svg {width:1.7rem}
+  .bands div+div {border-top:1px solid var(--rule);border-left:none;padding-left:0}
+  .bands dd {margin:0}
+  .result {margin-top:2.5rem;border:0;padding:0}
+  .research-plate {padding-block:.75rem 1.2rem}
+  .binary-diagram text {font-size:18px}
+  .figure-note {margin-top:.65rem}
+  .pub-tools {gap:.7rem}
+  .search,.select {min-width:100%;min-height:3rem}
+  .select select,.search input {min-height:3rem}
+  .years {gap:.15rem;justify-content:space-between}
+  .years button {min-width:0;padding:.6rem .3rem;font-size:.88rem}
+  .years button[aria-pressed=true]::before {inset-inline:.3rem}
+  .years button:first-child::before {left:0}
+  .years button:last-child::before {right:0}
+  .years button:last-child {padding-right:0}
+  .paper {grid-template-columns:1fr;gap:.55rem;padding-block:1.35rem}
+  .paper-date {font-size:.9rem;color:var(--soft);padding:0}
+  .paper-links {grid-column:auto}
+  .paper-info {flex-direction:column;gap:.15rem}
+  .authorship::before {content:none}
+  .observatory {margin-top:1.6rem}
+  .observatory img {aspect-ratio:1.58;object-position:85% 50%}
+  .observation-tools {align-items:flex-start;gap:.8rem}
+  .observation-tools h3 {font-size:1.33rem}
+  .observation-tools .text-link {min-height:1.85rem;font-size:.92rem}
+  .observing-summary {grid-template-columns:1fr 1fr;gap:1.85rem 0;margin:2.2rem 0 2.85rem}
+  .observing-summary>div:nth-child(odd) {border:none;padding:0}
+  .observing-summary>div:nth-child(even) {padding-left:5vw}
+  .observing-summary dt {font-size:.93rem}
+  .facility summary {grid-template-columns:1fr auto auto;gap:.25rem .4rem}
+  .facility-name {grid-column:1/3;font-size:1.07rem}
+  .wavelength,.programme-count {font-size:.88rem}
+  .programme-count {grid-column:2;margin-right:.65rem}
+  .facility .icon {grid-column:3;grid-row:1/3}
+  .facility td,.facility th {padding:.65rem .5rem;font-size:.94rem;overflow-wrap:anywhere}
+  .facility tr>:last-child {width:21%;padding-inline:.25rem .5rem}
+  .facility th:first-child {width:46%}
+  .facility small,.facility thead th {font-size:.81rem;line-height:1.35}
+  .contact-grid {grid-template-columns:1fr;gap:2rem}
+  .email {font-size:min(9.4vw,3rem)}
+  footer .wrap {font-size:.84rem;padding-block:1.45rem}
+  .timeline li,.talk-list li {display:flex;flex-direction:column;gap:.2rem}
+  .stay-list li {grid-template-columns:3rem 1fr}
+  .stay-duration {grid-column:2}
+  .fold>summary {font-size:1.03rem}
+  .wordmark {font-size:1rem;gap:.5rem}
+  .languages {gap:0}
+  .languages button {font-size:.84rem;min-width:1.6rem}
+  .tools {gap:.12rem}
+  .masthead {gap:.6rem}
+}
+@media (max-width:435px) {
+  .years button::after {display:none}
+}
+@media (max-width:400px) {
+  .wordmark {font-size:.93rem}
+  .wordmark::before {width:.55rem;height:.55rem}
+  .languages button {min-width:1.5rem}
+  .theme-switch,.mobile-menu {min-width:2.3rem}
+  .tools {margin-right:-.45rem}
+  .hero {padding-top:2.2rem;row-gap:1.55rem}
+  .actions {column-gap:1.55rem}
+  .actions .text-link {font-size:.92rem}
+  .years button {padding:.5rem .16rem;font-size:.85rem}
+  .binary-diagram text {font-size:19px}
+}
+@media (max-width:355px) {
+  .wordmark {font-size:.88rem;letter-spacing:-.04em}
+  .wordmark::before {display:none}
+  .tools {gap:0}
+  .masthead {gap:0}
+  .actions {column-gap:1.35rem}
+  .actions .text-link {font-size:.875rem}
+  .years button {font-size:.81rem}
+}
+@media print {
+  :root,:root[data-theme=dark] {--bg:white;--field:white;--ink:#131313;--copy:#252525;--rule:#ccc;--soft:#505050;--accent:#ab4518;--tint:#eee;--section-pad:1.4rem;color-scheme:light}
+  html {font-size:10pt}
+  @page {margin:16mm}
+  .wrap {width:100%;max-width:100%}
+  body {line-height:1.4}
+  .site-header,.skip,.actions,.about-links,.pub-tools,.result-meta,.paper-links,.view-all,.copy,.empty,.glossary>summary,.authors summary,.icon,footer,.observatory,.local,.section-label,.crux,.facility-guide {display:none!important}
+  .instrument {text-decoration:none}
+  .hero {grid-template-columns:1fr 9rem;grid-template-areas:"name portrait" "intro portrait";row-gap:.55rem;padding:0 0 1.75rem}
+  .hero h1 {font-size:3.2rem}
+  .hero h1 br {display:none}
+  .intro {font-size:1.4rem;max-width:100%}
+  .bio {max-width:100%}
+  .section {break-before:auto;display:block}
+  h2 {font-size:2.25rem}
+  h2,h3,summary {break-after:avoid}
+  .portrait figcaption {display:none}
+  .paper,.facility,.result,.contact,.fold li,.component,.research-plate {break-inside:avoid}
+  .paper,.paper[hidden] {display:grid!important;grid-template-columns:3.5rem 1fr;padding-block:.85rem}
+  .paper h3 {font-size:1.08rem}
+  .authors p {font-size:.91rem}
+  .paper-info {flex-direction:row}
+  .paper-info,.authors {margin-top:.2rem}
+  .binary-diagram {max-width:31rem;margin:auto}
+  .binary-diagram .faded {opacity:1}
+  .glossary {border:none}
+  .component summary::before {display:none}
+  .component p {margin-left:0}
+  .section-body:has(.research-grid),.result {display:block}
+  .result h3 {margin-bottom:1rem}
+  .contact-grid {grid-template-columns:1fr 1fr}
+  .email {font-size:2.2rem}
+  .observing-summary {grid-template-columns:repeat(4,1fr)}
+  .observing-summary dd {font-size:2.6rem}
+  .observing-summary>div+div {padding-left:1rem}
+  .section-heading {margin-bottom:1.25rem}
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-
-    @media print {
-      :root, :root[data-theme="dark"] { --paper: #fff; --ink: #111; --muted: #555; --line: #ccc; --hot: #e05d00; --hot-text: #b84500; color-scheme: light; }
-      body { font-size: 10pt; }
-      .wrap { width: 100%; }
-      .site-header, .hero-actions, .publication-tools, .print-profile, .skip, .footer-inner a, .flow { display: none !important; }
-      .hero-grid { grid-template-columns: 1fr 120px; } .hero-photo-frame::after { display: none; }
-      .email { font-size: 22pt; }
-      .hero { padding-top: 0; } h1 { font-size: 48pt; }
-      .section { padding: 20pt 0; } h2 { font-size: 22pt; }
-      .section-layout { grid-template-columns: 80px 1fr; gap: 20pt; }
-      .research-feature { grid-template-columns: 1fr 1fr; }
-      .paper { padding: 8pt 0; break-inside: avoid; grid-template-columns: 40px 1fr; }
-      .paper[hidden] { display: grid !important; }
-      .paper-year { visibility: visible !important; }
-      .paper-links { display: none; }
-      .observing-table tbody { break-inside: avoid; }
-      .contact-section, footer { background: #fff !important; color: #111 !important; padding: 16pt 0; }
-      .email { border: 0; } a { text-decoration: none; }
-      @page { margin: 16mm; }
-    }
 </style>
-<script type="application/ld+json">
+  <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Enzo A. Saavedra","jobTitle":"PhD Candidate in Astrophysics","affiliation":{"@type":"Organization","name":"Instituto de Astrofísica de Canarias"},"email":"mailto:saavedra@iac.es","sameAs":["https://orcid.org/0000-0003-4841-8302","https://scholar.google.com/citations?user=5KqUTOoAAAAJ","https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-4841-8302&sort=date%20desc%2C%20bibcode%20desc&p_=0","https://x.com/enzosaave"],"knowsAbout":["Accretion","X-ray binaries","Ultraluminous X-ray sources","Neutron stars","Black holes","White dwarfs","Multiwavelength observations"]}
   </script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7.5h20m-20 9h20"/></symbol>
+</svg>
+<a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="#top">Enzo A. Saavedra</a>
-    <nav aria-label="Main navigation" class="nav" id="navigation">
-      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#observing">Observing</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <div class="masthead wrap">
+    <a class="wordmark" href="#top" aria-label="Enzo A. Saavedra">Enzo A. Saavedra</a>
+    <div class="tools">
+      <div class="languages" role="group" aria-label="Language" data-es-label="Idioma">
+        <button type="button" lang="en" aria-label="English" data-locale="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="es" aria-label="Español" data-locale="es" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="theme-switch icon-button" aria-label="Use dark theme"><span aria-hidden="true"></span></button>
+      <button type="button" aria-controls="navigation" aria-expanded="false" class="mobile-menu icon-button" aria-label="Menu" data-es-label="Menú"><svg aria-hidden="true" class="icon icon-menu"><use href="#menu"/></svg><svg aria-hidden="true" class="icon icon-close"><use href="#close"/></svg></button>
+    </div>
+    <nav id="navigation" aria-label="Main navigation" data-es-label="Navegación principal">
+      <a href="#research" data-es="Investigación">Research</a>
+      <a href="#publications" data-es="Publicaciones">Publications</a>
+      <a href="#observing" data-es="Observaciones">Observing</a>
+      <a href="#about" data-es="Sobre mí">About</a>
+      <a href="#contact" data-es="Contacto">Contact</a>
     </nav>
-    <button aria-label="Switch to dark theme" class="theme-button" title="Switch to dark theme" type="button"><span aria-hidden="true" class="theme-symbol"></span></button>
-    <button aria-controls="navigation" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<div class="wrap">
-
-<section aria-labelledby="name" class="hero">
-  <div class="hero-grid">
-    <h1 id="name"><span>Enzo A.</span><span>Saavedra</span></h1>
-    <figure class="hero-photo">
-      <div class="hero-photo-frame"><img src="profile6.jpeg" alt="Enzo A. Saavedra outdoors, with a mate in hand" width="800" height="1000" decoding="async" fetchpriority="high" onerror="this.closest('.hero').classList.add('no-photo'); this.closest('figure').remove();"/></div>
-      <figcaption>Mate in hand. A small piece of Argentina, wherever I go.</figcaption>
-    </figure>
-    <div class="hero-text">
-      <p class="intro">I study how matter accretes onto compact objects.</p>
-      <p class="hero-description">PhD candidate at the Instituto de Astrofísica de Canarias, Tenerife, working on low-luminosity accretion in low-mass X-ray binaries with infrared, optical and X-ray observations.</p>
-      <div class="hero-actions">
-        <a class="text-link" href="#publications">Publications <span aria-hidden="true" class="arrow">↓</span></a>
-        <a class="text-link" href="#research">Research <span aria-hidden="true" class="arrow">↓</span></a>
-      </div>
+<section class="hero wrap" aria-labelledby="name">
+  <h1 id="name">Enzo A.<svg class="crux" viewBox="0 0 102 106" aria-hidden="true" fill="currentColor">
+    <title data-es="Cruz del Sur">Southern Cross</title>
+    <g class="star-traces" stroke="currentColor" stroke-width="1.25" fill="none" stroke-linecap="round">
+      <path pathLength="1" d="M30.2 87.5 66.7 18.4"/><path pathLength="1" d="M25.3 32.6 77.5 51.6"/>
+    </g>
+    <circle cx="25.3" cy="32.6" r="4.3"/>
+    <circle cx="77.5" cy="51.6" r="3.3"/>
+    <circle cx="56.7" cy="63.1" r="2.55" fill="var(--hot)"/>
+    <g transform="translate(30.2 87.5)">
+      <circle r="4.6"/><path class="twinkle" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" d="M0-12v5M0 7v5M-10 0h3m14 0h3"/>
+    </g>
+    <g transform="translate(66.7 18.4)" fill="var(--hot)">
+      <circle r="4"/><path class="twinkle" d="M0-15Q.8-1 12 0 1 .8 0 15-.8 1-12 0-1-.8 0-15"/>
+    </g>
+  </svg><br> <span class="surname">Saavedra<span class="full-stop" aria-hidden="true"><svg viewBox="0 0 76 48" fill="none">
+    <g transform="rotate(-26 38 24)">
+      <ellipse cx="38" cy="24" rx="34" ry="9" stroke="currentColor" stroke-width="1.8"/>
+      <ellipse class="satellite" cx="38" cy="24" rx="34" ry="9" pathLength="100" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray=".01 99.99"/>
+      <circle cx="38" cy="24" r="15" fill="var(--hot)"/>
+      <path d="M4 24a34 9 0 0 0 68 0" stroke="currentColor" stroke-width="1.8"/>
+    </g>
+  </svg></span></span></h1>
+  <div class="hero-copy">
+    <p class="intro" data-es="Estudio la acreción de materia en agujeros negros y estrellas de neutrones.">I study how matter accretes onto black holes and neutron stars.</p>
+    <p class="bio" data-es="Soy doctorando en el Instituto de Astrofísica de Canarias, en Tenerife. Combino observaciones infrarrojas, ópticas y de rayos X.">I’m a PhD candidate at the Instituto de Astrofísica de Canarias in Tenerife. My research combines infrared, optical and X-ray observations.</p>
+    <div class="actions">
+      <a class="text-link" href="#research" data-es="Investigación">Research</a>
+      <a class="text-link" href="#publications" data-es="Publicaciones">Publications</a>
     </div>
   </div>
+  <figure class="portrait">
+    <div class="portrait-frame"><img src="assets/profile6.webp" width="1076" height="1420" alt="Enzo A. Saavedra in the mountains, holding a gourd of yerba mate, a traditional South American drink." data-es-alt="Enzo A. Saavedra en la montaña, con un mate en la mano y el termo bajo el brazo." decoding="async" fetchpriority="high"></div>
+    <figcaption>
+      <svg class="mate" aria-hidden="true" viewBox="0 0 46 50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 22C13 26 28 26 34 22Q34 25 36 29C41 42 29 47 21 47C11 47 3 39 7 30Q10 25 9 22Z" fill="var(--hot)" stroke="none"/>
+        <path d="M11 22C12 28 4 30 6 37Q8 46 21 46C34 46 40 38 36 30Q32 24 33 21M12 43l-1 4q8 2 19 0l-.5-3"/>
+        <path d="M9 19C9 14 34 14 35 19S9 25 9 19ZM10 24q10 5 23 0M14 19l3-1 3 1 4-1M13 30q-5 5-1 9"/>
+        <path d="M26 20l5-12 8-5M29 19l4-9 7-5"/>
+        <path d="M8 11 4 8M14 9l-2-6" stroke="var(--hot)" stroke-width="2.4"/>
+      </svg>
+      <span class="mate-note"><span data-es="Mate en mano.">Yerba mate in hand.</span> <span data-es="Un pedacito de Argentina.">A little piece of Argentina.</span></span>
+    </figcaption>
+  </figure>
 </section>
-
-<section aria-labelledby="research-title" class="section" id="research">
-  <div class="section-layout">
-    <p class="rail" aria-hidden="true">Research</p>
-    <div>
-      <h2 id="research-title">Accretion at low luminosities.</h2>
-      <div class="research-intro">
-        <p>I combine infrared, optical and X-ray observations to study low-mass X-ray binaries in quiescence and at low accretion rates. I also work on high-mass X-ray binaries and ultraluminous X-ray sources.</p>
-      </div>
+<section class="section wrap" id="research" aria-labelledby="research-title">
+  <div class="section-label" aria-hidden="true"><p class="rail" data-es="Investigación">Research</p></div>
+  <div class="section-body">
+  <div class="research-grid">
+    <div class="research-copy">
+      <h2 id="research-title" data-es="Acreción a bajas luminosidades.">Accretion at low luminosities.</h2>
+      <p data-es="Estudio las binarias de rayos X de baja masa en quiescencia para entender cómo se comporta el gas cuando la tasa de acreción es muy baja.">I use observations of low-mass X-ray binaries in quiescence to study accretion at very low rates.</p>
+      <p data-es="Me interesan especialmente las binarias de rayos X de alta masa (HMXB), las fuentes ultraluminosas de rayos X (ULX) y otros transitorios que me despiertan la curiosidad.">I’m particularly interested in high-mass X-ray binaries (HMXBs), ultraluminous X-ray sources (ULXs) and other exciting transient phenomena.</p>
       <dl class="bands">
-        <div><dt>Infrared</dt><dd>Gemini, VLT</dd></div>
-        <div><dt>Optical</dt><dd>GTC, LCO, LT, NTT, NOT</dd></div>
-        <div><dt>X-ray</dt><dd>NuSTAR, XMM-Newton, NICER, XRISM</dd></div>
+        <div><dt><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M-40 9q10-14 20 0t20 0t20 0t20 0t20 0t20 0"/></svg><span data-es="Infrarrojo">Infrared</span></dt><dd><a class="instrument" href="https://www2.gemini.edu/instrumentation" target="_blank" rel="noopener noreferrer">Gemini</a>, <a class="instrument" href="https://www.eso.org/public/teles-instr/paranal-observatory/vlt/" target="_blank" rel="noopener noreferrer">VLT</a></dd></div>
+        <div><dt><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M-40 9q5-14 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/></svg><span data-es="Óptico">Optical</span></dt><dd><a class="instrument" href="https://www.gtc.iac.es/instruments/instrumentation.php" target="_blank" rel="noopener noreferrer">GTC</a>, <a class="instrument" href="https://lco.global/observatory/instruments/" target="_blank" rel="noopener noreferrer">LCO</a>, <a class="instrument" href="https://telescope.livjm.ac.uk/TelInst/Inst/" target="_blank" rel="noopener noreferrer">LT</a>, <a class="instrument" href="https://www.eso.org/public/teles-instr/lasilla/ntt/" target="_blank" rel="noopener noreferrer">NTT</a>, <a class="instrument" href="https://www.not.iac.es/" target="_blank" rel="noopener noreferrer">NOT</a></dd></div>
+        <div><dt><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M-40 9q2.5-14 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0"/></svg><span data-es="Rayos X">X-ray</span></dt><dd><a class="instrument" href="https://science.nasa.gov/mission/nustar/" target="_blank" rel="noopener noreferrer">NuSTAR</a>, <a class="instrument" href="https://science.nasa.gov/mission/xmm-newton/" target="_blank" rel="noopener noreferrer">XMM-Newton</a>, <a class="instrument" href="https://science.nasa.gov/mission/nicer/" target="_blank" rel="noopener noreferrer">NICER</a>, <a class="instrument" href="https://science.nasa.gov/mission/xrism/" target="_blank" rel="noopener noreferrer">XRISM</a></dd></div>
       </dl>
-
-      <div class="research-module">
-        <div class="research-feature">
-          <figure class="research-plate">
-            <!-- Conceptual vector drawing, not an observation or a quantitative model. -->
-            <svg class="binary-diagram" id="binary-diagram" viewBox="0 0 550 345" role="img" aria-labelledby="binary-title binary-desc">
-<title id="binary-title">Accretion in a black-hole low-mass X-ray binary</title>
-<desc id="binary-desc">A low-mass donor star transfers gas through L1 into an outer accretion disc. A hot inner flow surrounds the black hole and a bipolar jet extends from the centre. Schematic of a possible hard or quiescent state, not to scale.</desc>
-<defs><marker id="arrowhead" markerHeight="5" markerWidth="5" orient="auto" refX="7" refY="4" viewBox="0 0 8 8"><path d="M1 1 7 4 1 7" fill="none" stroke="currentColor"/></marker></defs>
+    </div>
+    <div class="diagram-panel">
+      <figure class="research-plate">
+        <svg class="binary-diagram" id="binary-diagram" viewBox="10 25 530 297" role="img" aria-labelledby="binary-title binary-desc">
+<title id="binary-title" data-es="Acreción en una binaria de rayos X de baja masa con un agujero negro">Accretion in a low-mass X-ray binary containing a black hole</title>
+<desc id="binary-desc" data-es="El gas de la estrella donante pasa por el punto de Lagrange interno (L1) y alcanza el borde del disco de acreción. Un flujo caliente rodea el agujero negro. Un chorro bipolar se extiende a ambos lados del plano del disco.">Gas from the donor star flows through the inner Lagrange point (L1) towards the outer edge of the accretion disc. A hot inner flow surrounds the black hole. A bipolar jet extends above and below the disc.</desc>
+<defs>
+<marker id="arrowhead" markerHeight="5" markerWidth="5" orient="auto" refX="7" refY="4" viewBox="0 0 8 8"><path d="M1 1 7 4 1 7" fill="none" stroke="currentColor"/></marker></defs>
 <g class="line soft"><path d="M32 192H527" stroke-dasharray="3 5"/><path d="M194 192 171 313" stroke-dasharray="3 4"/></g>
 <g class="line soft" data-part="jet"><path d="M190 208 168 298M198 208 176 298"/></g>
 <g data-part="disc"><g class="line surface"><ellipse cx="194" cy="199" rx="143" ry="47"/><path d="M51 199v6a143 47 0 0 0 286 0v-6"/></g>
@@ -513,449 +632,718 @@
 <path class="flow" d="M366 199c-15 5-16 18-29 21-7 2-13 0-16-2"/></g>
 <circle cx="322" cy="219" class="dot" data-part="impact" r="3"/>
 <g class="line soft leaders"><path data-part="jet" d="M218 65h40"/><path data-part="donor" d="M452 143V113h-50"/><path data-part="disc" d="M102 229 72 263H34"/><path data-part="hot" d="M172 183 138 134H58"/><path data-part="bh" d="M196 211 219 281h30"/></g>
-<text data-part="jet" x="266" y="68">Jet</text><text data-part="donor" x="386" y="103">Low-mass donor</text><text data-part="disc" x="34" y="281">Outer disc</text><text data-part="hot" x="58" y="124">Hot inner flow</text><text data-part="bh" x="257" y="284">Black hole</text><text data-part="donor" x="350" y="183">L1</text>
+<text data-part="jet" x="266" y="68" data-es="Chorro">Jet</text><text data-part="donor" x="365" y="103" data-es="Estrella donante">Low-mass donor</text><text data-part="disc" x="34" y="281" data-es="Disco externo">Outer disc</text><text data-part="hot" x="58" y="124" data-es="Flujo interno">Hot inner flow</text><text data-part="bh" x="257" y="284" data-es="Agujero negro">Black hole</text><text data-part="donor" x="345" y="183">L1</text>
 </svg>
-
-            <figcaption class="figure-note"><strong>From a companion star to an accretion flow.</strong> A schematic of the black-hole binaries I study, in a hard or quiescent state. Orange marks the transferred gas and the hot inner flow; its slow wobble nods to the precession proposed for A0620–00. Not to scale.</figcaption>
-          </figure>
-          <article aria-labelledby="research-result-title" class="research-result" id="research-result">
-            <p class="meta">Recent result, 2026</p>
-            <h3 id="research-result-title">A 261.9 ± 9.4 day modulation in A0620–00.</h3>
-            <p>Long-term ZTF, LCO and ATLAS monitoring reveals superorbital variability while the black-hole transient is in quiescence. The modulation may trace precession of the inner hot accretion flow.</p>
-            <p class="meta">Astronomy &amp; Astrophysics 713, A182. First author.</p>
-            <a class="text-link" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" rel="noopener noreferrer" target="_blank">Read the paper <span aria-hidden="true" class="arrow">↗</span></a>
-          </article>
+        <figcaption class="figure-note" data-es="Binaria de rayos X con un agujero negro en estado duro o en quiescencia. La corriente de gas y el flujo interno caliente aparecen en naranja. Esquema sin escala.">Black hole X-ray binary in the hard state or in quiescence. Orange highlights the gas stream and the hot inner flow. Schematic, not to scale.</figcaption>
+      </figure>
+      <details class="glossary">
+        <summary><span data-es="Explorar la binaria">Explore the binary</span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+        <div class="glossary-grid">
+          <details class="component" data-part="donor"><summary data-es="Estrella donante y punto de Lagrange interno (L1)">Donor star and inner Lagrange point (L1)</summary><p data-es="La estrella donante llena su lóbulo de Roche. El gas fluye hacia el agujero negro a través de L1. La razón de masas y la separación orbital influyen en el momento angular específico de la corriente de gas.">The donor star fills its Roche lobe. Gas flows through L1 towards the black hole. The mass ratio and orbital separation influence the specific angular momentum of the stream.</p></details>
+<details class="component" data-part="stream"><summary data-es="Corriente de gas">Gas stream</summary><p data-es="Tras atravesar L1, el gas sigue una trayectoria casi balística. En el sistema de referencia que gira con la binaria, la corriente se curva hacia el borde del disco de acreción.">After crossing L1, the gas follows a nearly ballistic trajectory. In the frame rotating with the binary, the stream curves towards the outer edge of the accretion disc.</p></details>
+<details class="component" data-part="impact"><summary data-es="Impacto de la corriente de gas en el disco">Impact of the stream on the disc</summary><p data-es="La corriente de gas y el material del disco se mueven a distintas velocidades. Al colisionar, generan ondas de choque que calientan el gas y pueden engrosar el borde del disco. Parte del gas puede sobrepasar el borde e impactar de nuevo más cerca del agujero negro.">The gas stream and the outer disc move at different velocities. Their collision produces shocks that heat the gas and can thicken the disc rim. Some gas may flow over the rim and strike the disc closer to the black hole.</p></details>
+<details class="component" data-part="disc"><summary data-es="Región externa del disco de acreción">Outer accretion disc</summary><p data-es="La región externa del disco es ópticamente gruesa y geométricamente delgada (H/R ≪ 1). El gas sigue órbitas casi keplerianas. Las tensiones turbulentas transportan momento angular hacia el exterior, lo que permite que el gas avance en espiral hacia el interior. El disco emite radiación térmica a distintas temperaturas.">The outer disc is optically thick and geometrically thin (H/R ≪ 1). The gas follows nearly Keplerian orbits. Turbulent stresses transport angular momentum outwards, allowing gas to spiral inwards. The disc emits thermal radiation at a range of temperatures.</p></details>
+<details class="component" data-part="hot"><summary data-es="Flujo de acreción interno caliente">Hot inner accretion flow</summary><p data-es="En el estado duro y en quiescencia, el flujo de acreción interno puede ser caliente, ópticamente delgado y geométricamente grueso (H/R ≈ 0,1–0,5). La comptonización térmica en esta región puede producir el continuo de rayos X duros.">In the hard state and in quiescence, the inner accretion flow can be hot, optically thin and geometrically thick (H/R ≈ 0.1–0.5). Thermal Comptonization in this region can produce the hard X-ray continuum.</p></details>
+<details class="component" data-part="bh"><summary data-es="Agujero negro de masa estelar">Stellar-mass black hole</summary><p data-es="Una vez que el gas cruza el horizonte de sucesos, ya no puede escapar. El radio de la órbita circular estable más interna (ISCO, por sus siglas en inglés) depende de la masa y el espín del agujero negro y de la orientación de la órbita respecto al eje de rotación.">Once gas crosses the event horizon, it cannot escape. Outside the horizon, the radius of the innermost stable circular orbit (ISCO) depends on the black hole’s mass and spin and on the orientation of the orbit relative to the spin.</p></details>
+<details class="component" data-part="jet"><summary data-es="Chorro">Jet</summary><p data-es="En el estado duro, las binarias de rayos X con un agujero negro suelen producir chorros compactos. La emisión de sincrotrón parcialmente autoabsorbida del chorro puede dar lugar a un espectro plano o invertido desde las ondas de radio hasta el infrarrojo. En el estado blando, cuando el disco domina la emisión de rayos X, el chorro compacto suele debilitarse.">In the hard state, black hole X-ray binaries often launch compact jets. Partially self-absorbed synchrotron emission from the jet can produce a flat or inverted spectrum from radio to infrared wavelengths. The compact jet is usually much weaker in the soft state, when the disc dominates the X-ray emission.</p></details>
         </div>
-        <details class="glossary">
-          <summary><span>Explore the diagram<small>Open a component to highlight it in the drawing</small></span><span aria-hidden="true" class="expand"></span></summary>
-          <div class="glossary-grid">
-<details class="component" data-part="donor"><summary>Roche-lobe-filling donor and L1</summary><p>The low-mass companion fills its Roche lobe and transfers gas through the inner Lagrange point, L1. The mass ratio and orbital separation set the stream’s initial velocity and specific angular momentum.</p></details>
-<details class="component" data-part="stream"><summary>Ballistic mass-transfer stream</summary><p>After crossing L1, the gas follows an approximately ballistic trajectory in the corotating frame. Gravity and Coriolis forces curve the stream toward the outer disc, where its specific angular momentum is redistributed.</p></details>
-<details class="component" data-part="impact"><summary>Stream–disc impact and rim bulge</summary><p>The velocity mismatch between the stream and the outer disc produces shocks, local heating and an azimuthally extended rim bulge. Some gas may overflow the rim and re-impact the disc at smaller radii.</p></details>
-<details class="component" data-part="disc"><summary>Cool outer accretion disc</summary><p>The outer disc is nearly Keplerian, optically thick and geometrically thin, with H/R ≪ 1. Turbulent stresses transport angular momentum outward and mass inward, producing a multitemperature thermal spectrum.</p></details>
-<details class="component" data-part="hot"><summary>Hot inner accretion flow</summary><p>In hard and quiescent states, the inner flow can be hot, optically thin and geometrically thick, with H/R ≈ 0.1–0.5. Thermal Comptonization produces the hard X-ray continuum.</p></details>
-<details class="component" data-part="bh"><summary>Stellar-mass black hole</summary><p>The event horizon forms the inner causal boundary of the accretion flow. The ISCO radius depends on black-hole spin and orbital orientation, setting the binding energy available in the innermost stable orbits.</p></details>
-<details class="component" data-part="jet"><summary>Jet</summary><p>Hard-state LMXBs commonly launch jets. Stratified, partially self-absorbed synchrotron emission produces a flat or inverted radio-to-infrared spectrum, while the jet is strongly suppressed in disc-dominated soft states.</p></details>
-          </div>
-        </details>
-      </div>
+      </details>
     </div>
   </div>
-</section>
-
-<section aria-labelledby="publications-title" class="section" id="publications">
-  <div class="section-layout">
-    <p class="rail" aria-hidden="true">Publications</p>
+  <article class="result" id="research-result" aria-labelledby="result-title">
     <div>
-      <div class="heading-row"><h2 id="publications-title">Selected publications</h2><span class="num">2022–2026</span></div>
-      <p class="section-intro">First-author and collaborative work on accreting compact objects, X-ray binaries, ultraluminous sources and massive-star binaries.</p>
-      <div aria-label="Filter publications" class="publication-tools" role="search">
-        <div class="filter-top">
-          <label class="search-field"><span class="filter-label">Search</span><input autocomplete="off" id="paper-search" placeholder="Title, author, object or journal" type="search"/></label>
-          <label class="role-field"><span class="filter-label">Authorship</span><select id="paper-role"><option value="all">All papers</option><option value="first">First author</option><option value="co">Co-author</option></select></label>
-        </div>
-        <div aria-label="Publication year" class="year-filters" role="group"><button aria-pressed="true" data-year="all" type="button">All years</button><button aria-pressed="false" data-year="2026" type="button">2026</button><button aria-pressed="false" data-year="2025" type="button">2025</button><button aria-pressed="false" data-year="2024" type="button">2024</button><button aria-pressed="false" data-year="2023" type="button">2023</button><button aria-pressed="false" data-year="2022" type="button">2022</button></div>
-        <p aria-atomic="true" aria-live="polite" class="result-count" id="paper-count" role="status">16 papers, 7 as first author</p>
-      </div>
-      <div class="paper-list">
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://www.nature.com/articles/s41550-026-03005-2" rel="noopener noreferrer" target="_blank">A self-shadowing black hole accretion disk at sub-Eddington luminosities</a></h3>
-<p class="paper-meta">Nature Astronomy, published 22 October 2026<span class="authorship">Co-author</span></p>
-<div class="authors"><p>M. Armas Padilla, T. Muñoz-Darias, J. Sánchez-Sierras, M. Shidatsu, D. Mata Sánchez, V. A. Cúneo,<br/><b>E. A. Saavedra</b>, A. Ambrifi, M. C. Baglio, J. Casares, J. M. Corral-Santana, R. P. Fender, J. A. Fernández-Ontiveros, G. Ponti, D. M. Russell, M. A. P. Torres, Y. Ueda, F. M. Vincentelli, I. Yanes-Rizo.</p></div></div>
-<div class="paper-links"><a aria-label="Open journal article: A self-shadowing black hole accretion disk at sub-Eddington luminosities" href="https://www.nature.com/articles/s41550-026-03005-2" rel="noopener noreferrer" target="_blank">Journal <span aria-hidden="true">↗</span></a><a class="accent" aria-label="Read IAC press release: The shadow cast by a black hole’s disc reveals how it devours matter" href="https://www.iac.es/en/outreach/news/shadow-cast-black-holes-disc-reveals-how-it-devours-matter" rel="noopener noreferrer" target="_blank">Press release <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260900990M/abstract" rel="noopener noreferrer" target="_blank">A Galactic microblazar as a potential accelerator of ultra-high-energy particles</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, in press<span class="authorship">Co-author</span></p>
-<div class="authors"><p>J. Martí, P. L. Luque-Escamilla, B. Marcote, L. Abaroa, A. Aguasca-Cabot, J. A. Combi, G. E. Romero, J. M. Paredes, F. García, F. Fogantini, <b>E. A. Saavedra</b>, D. del Ser, J. van den Eijnden.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: A Galactic microblazar as a potential accelerator of ultra-high-energy particles" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260900990M/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a><a class="accent" aria-label="Press coverage on Phys.org: Milky Way micro-blazar" href="https://phys.org/news/2026-09-milky-microblazar-fastest-particles-galaxy.html" rel="noopener noreferrer" target="_blank">Press release <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260805421M/abstract" rel="noopener noreferrer" target="_blank">The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 713, L11, Letter<span class="authorship">Co-author</span></p>
-<div class="authors"><p>C. Martínez-Sebastián, R. Gamen, O. G. Benvenuto, <b>E. A. Saavedra</b>, M. Carretero-Castrillo, M. Contreras, G. Holgado, J. Maíz Apellániz, S. Simón-Díaz.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260805421M/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" rel="noopener noreferrer" target="_blank">Superorbital variability in the quiescent black hole X-ray transient A0620–00</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 713, A182<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, R. Alonso, T. Muñoz-Darias, J. Casares, M. A. P. Torres, M. Armas Padilla, J. F. Steiner, D. M. Russell, G. J. Escobar, F. García, F. Lewis, D. Mata Sánchez, P. Rodríguez-Gil.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: Superorbital variability in the quiescent black hole X-ray transient A0620–00" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a><a class="accent" aria-label="Open visual poster: Superorbital variability in the quiescent black hole X-ray transient A0620–00" href="https://docs.google.com/presentation/d/1aZE5b6IUlIgGxcx32-3k-L3OJRDegj6Dyan092gYJF0/edit?usp=sharing" rel="noopener noreferrer" target="_blank">Visual poster <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260611133S/abstract" rel="noopener noreferrer" target="_blank">Resolving SLX 1744-299 and SLX 1744-300 in the hard X-ray band: implications for their ultracompact nature</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 711, A214<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, M. Armas Padilla, T. Muñoz-Darias.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: Resolving SLX 1744-299 and SLX 1744-300 in the hard X-ray band: implications for their ultracompact nature" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260611133S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260310331C/abstract" rel="noopener noreferrer" target="_blank">A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 707, L20, Letter<span class="authorship">Co-author</span></p>
-<div class="authors"><p>N. Cruz-Sanchez, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi, M. Bachetti, M. Imbrogno, L. Sidoli, A. Marino.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260310331C/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a><a class="accent" aria-label="Open A&amp;A highlight: A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1" href="https://www.aanda.org/2026-highlights/3170" rel="noopener noreferrer" target="_blank">A&amp;A highlight <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194" rel="noopener noreferrer" target="_blank">Constraints on cyclotron features and accretion regime in the high-mass X-ray binary 4U 1700–37 from NuSTAR</a></h3>
-<p class="paper-meta">Journal of High Energy Astrophysics, 52, 100567<span class="authorship">Co-author</span></p>
-<div class="authors"><p>L. West Ocampo, F. A. Fogantini, <b>E. A. Saavedra</b>, J. A. Combi, F. García, P. L. Luque Escamilla, J. Martí, S. Chaty, J. F. Albacete Colombo.</p></div></div>
-<div class="paper-links"><a aria-label="Open journal article: Constraints on cyclotron features and accretion regime in the high-mass X-ray binary 4U 1700–37 from NuSTAR" href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194" rel="noopener noreferrer" target="_blank">Journal <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2026"><div class="paper-year">2026</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv251113686C/abstract" rel="noopener noreferrer" target="_blank">The hard ultraluminous state of NGC 5055 ULX X-1</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 705, A136<span class="authorship">Co-author</span></p>
-<div class="authors"><p>N. Cruz-Sanchez, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: The hard ultraluminous state of NGC 5055 ULX X-1" href="https://ui.adsabs.harvard.edu/abs/2025arXiv251113686C/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2025"><div class="paper-year">2025</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.103S/abstract" rel="noopener noreferrer" target="_blank">The orbital period and inclination of the neutron star X-ray transient MAXI J1807+132</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 702, A103<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, T. Muñoz-Darias, M. A. P. Torres, I. V. Yanes-Rizo, M. Armas Padilla, A. Álvarez-Hernández, J. Casares, D. Mata Sánchez, S. K. Rout, S. Navarro.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: The orbital period and inclination of the neutron star X-ray transient MAXI J1807+132" href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.103S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2025"><div class="paper-year">2025</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250320050L/abstract" rel="noopener noreferrer" target="_blank">GX 340+0: In and Out of Focus</a></h3>
-<p class="paper-meta">The Astrophysical Journal, 994, 169<span class="authorship">Co-author</span></p>
-<div class="authors"><p>S. Li, R. M. Ludlam, D. J. K. Buisson, M. Sudha, S. Rossland, G. Mastroserio, M. C. Brumback, J. A. García, B. W. Grefenstette, F. La Monaca, <b>E. A. Saavedra</b>, A. Di Marco.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: GX 340+0: In and Out of Focus" href="https://ui.adsabs.harvard.edu/abs/2025arXiv250320050L/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2025"><div class="paper-year">2025</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.122C/abstract" rel="noopener noreferrer" target="_blank">A broadband X-ray view of the ultraluminous sources in the galaxies ESO 501-023 and IC 5052</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 693, A122<span class="authorship">Co-author</span></p>
-<div class="authors"><p>N. Cruz-Sanchez, F. A. Fogantini, <b>E. A. Saavedra</b>, L. Abaroa, F. García, J. A. Combi, G. E. Romero.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: A broadband X-ray view of the ultraluminous sources in the galaxies ESO 501-023 and IC 5052" href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.122C/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="co" data-year="2024"><div class="paper-year">2024</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.121C/abstract" rel="noopener noreferrer" target="_blank">Simultaneous NICER and NuSTAR observations of the Ultraluminous source NGC 4190 ULX-1</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 686, A121<span class="authorship">Co-author</span></p>
-<div class="authors"><p>J. A. Combi, F. A. Fogantini, <b>E. A. Saavedra</b>, G. E. Romero, L. Abaroa, F. García, P. Luque Escamilla, J. Martí, N. Cruz-Sanchez.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: Simultaneous NICER and NuSTAR observations of the Ultraluminous source NGC 4190 ULX-1" href="https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.121C/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2023"><div class="paper-year">2023</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2023A%26A...680A..88S/abstract" rel="noopener noreferrer" target="_blank">NuSTAR and XMM-Newton observations of the binary 4FGL J1405.1-6119</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 680, A88<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, F. A. Fogantini, G. Escobar, G. E. Romero, J. A. Combi, E. Marcel.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: NuSTAR and XMM-Newton observations of the binary 4FGL J1405.1-6119" href="https://ui.adsabs.harvard.edu/abs/2023A%26A...680A..88S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2023"><div class="paper-year">2023</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.1848S/abstract" rel="noopener noreferrer" target="_blank">Achromatic rapid flares in hard X-rays in the γ-ray binary LS I +61 303</a></h3>
-<p class="paper-meta">Monthly Notices of the Royal Astronomical Society, 525, 1848<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, G. E. Romero, V. Bosch-Ramon, E. Kefala.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: Achromatic rapid flares in hard X-rays in the γ-ray binary LS I +61 303" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.1848S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2023"><div class="paper-year">2023</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract" rel="noopener noreferrer" target="_blank">Relativistic X-Ray Reflection and Photoionised Absorption in the Z-source GX 13+1</a></h3>
-<p class="paper-meta">Monthly Notices of the Royal Astronomical Society, 522, 3367<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, F. Garcia, F. A. Fogantini, M. Mendez, J. A. Combi, J. Martí, P. Luque Escamilla.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: Relativistic X-Ray Reflection and Photoionised Absorption in the Z-source GX 13+1" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="paper" data-role="first" data-year="2022"><div class="paper-year">2022</div>
-<div class="paper-body"><h3><a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...659A..48S/abstract" rel="noopener noreferrer" target="_blank">A NuSTAR observation of the eclipsing binary system OAO 1657-415: The revival of the cyclotron line</a></h3>
-<p class="paper-meta">Astronomy &amp; Astrophysics, 659, A48<span class="authorship is-first">First author</span></p>
-<div class="authors"><p><b>E. A. Saavedra</b>, F. A. Fogantini, J. A. Combi, F. García, S. Chaty.</p></div></div>
-<div class="paper-links"><a aria-label="Open ADS record: A NuSTAR observation of the eclipsing binary system OAO 1657-415: The revival of the cyclotron line" href="https://ui.adsabs.harvard.edu/abs/2022A%26A...659A..48S/abstract" rel="noopener noreferrer" target="_blank">ADS <span aria-hidden="true">↗</span></a></div>
-</article>
-      </div>
-      <div class="empty-state" hidden>No papers match these filters. <button class="reset-filters" type="button">Clear filters</button></div>
-      <a class="text-link all-records" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-4841-8302&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" rel="noopener noreferrer" target="_blank">Full record on NASA ADS <span aria-hidden="true" class="arrow">↗</span></a>
+      <p class="overline" data-es="Artículo destacado · 2026">Featured paper · 2026</p>
+      <h3 id="result-title" data-es="Variabilidad superorbital en A0620–00">Superorbital variability in A0620–00</h3>
     </div>
+    <div>
+      <p><span data-es="Con datos del seguimiento óptico a largo plazo de">Using long-term optical observations from</span> <a class="instrument" href="https://www.ztf.caltech.edu/" target="_blank" rel="noopener noreferrer">ZTF</a>, <a class="instrument" href="https://lco.global/observatory/instruments/" target="_blank" rel="noopener noreferrer">LCO</a> <span data-es="y">and</span> <a class="instrument" href="https://atlas.fallingstar.com/" target="_blank" rel="noopener noreferrer">ATLAS</a>, <span data-es="medimos un período superorbital de 261,9 ± 9,4 días en A0620–00 durante la quiescencia. Una posible explicación es la precesión del flujo de acreción interno caliente.">we measured a superorbital period of 261.9 ± 9.4 days in A0620–00 during quiescence. One possible explanation is the precession of the hot inner accretion flow.</span></p>
+      <p class="citation">Astronomy &amp; Astrophysics 713, A182 · <span data-es="Primer autor">First author</span></p>
+      <a class="text-link" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" target="_blank" rel="noopener noreferrer"><span data-es="Leer el artículo">Read the paper</span></a>
+    </div>
+  </article>
   </div>
 </section>
-
-<section aria-labelledby="observing-title" class="section" id="observing">
-  <div class="section-layout">
-    <p class="rail" aria-hidden="true">Observing</p>
-    <div>
-      <h2 id="observing-title">From proposals to observations.</h2>
-      <p class="section-intro">Observing programmes on space- and ground-based facilities, with the time allocated and my role in each proposal.</p>
-      <p class="observing-summary" id="observing-summary">About <strong id="observing-hours">656 hours</strong> and <strong id="observing-nights">more than 33 nights</strong> of allocated time across <strong id="observing-programmes">21 programmes</strong>, <strong id="observing-pi">13</strong> of them as PI.</p>
-      <!-- One row per programme. Time cells are parsed automatically (h, ks, nights, "N h/sem · YYYY–YYYY").
-           Use data-hours only when a row covers several simultaneous facilities. -->
-      <table class="observing-table">
-        <caption class="sr-only">Observing programmes by facility</caption>
-        <thead><tr><th scope="col">Facility</th><th scope="col">Programme or target</th><th scope="col">Allocated time</th><th scope="col" class="role">Role</th></tr></thead>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="3">NuSTAR<small>X-ray</small></th><td>NGC 628 ULX1, Cycle 11</td><td class="time">110 ks<small class="observation-note">+ 60 ks XMM-Newton</small></td><td class="role is-pi">PI</td></tr>
-          <tr><td>IRAS 18293-0941, Cycle 11</td><td class="time">180 ks</td><td class="role">Co-PI</td></tr>
-          <tr><td>IGR J17252-3616, Cycle 12</td><td class="time">260 ks</td><td class="role">Co-PI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="5">Las Cumbres Observatory<small>Optical</small></th><td>ToO 2026B</td><td class="time">50 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2026A</td><td class="time">90 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2025B</td><td class="time">40 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2025A</td><td class="time">66 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2024B</td><td class="time">50 h</td><td class="role is-pi">PI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="4">GTC<small>Optical</small></th><td>SS433, HiPERCAM<small class="observation-note">Simultaneous with NuSTAR, Einstein Probe, LT and Calar Alto</small></td><td class="time" data-hours="48.75">9.75 h<small class="observation-note">48.75 h across 5 facilities</small></td><td class="role is-pi">PI</td></tr>
-          <tr><td>V1405 Cas, HiPERCAM</td><td class="time">8.35 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>4U 1822-00, HiPERCAM</td><td class="time">7 h</td><td class="role">Co-PI</td></tr>
-          <tr><td>ToO, OSIRIS</td><td class="time" data-hours="60">10 h per semester, 2024–2026</td><td class="role">Co-PI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="3">Liverpool Telescope<small>Optical</small></th><td>ToO 2026A/B</td><td class="time">20 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2025A/B</td><td class="time">20 h</td><td class="role is-pi">PI</td></tr>
-          <tr><td>ToO 2024A/B</td><td class="time">20 h</td><td class="role is-pi">PI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="2">ESO<small>Optical / NIR</small></th><td>NTT, ULTRACAM</td><td class="time">3 nights</td><td class="role is-pi">PI</td></tr>
-          <tr><td>VLT, ToO X-SHOOTER</td><td class="time">—</td><td class="role">Co-PI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="2">Gemini<small>Optical / NIR</small></th><td>FLAMINGOS-2</td><td class="time">—</td><td class="role">dPI</td></tr>
-          <tr><td>GHOST</td><td class="time">—</td><td class="role">dPI</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" rowspan="2">Other<small>Optical</small></th><td>CASLEO</td><td class="time">&gt; 30 nights</td><td class="role is-pi">PI</td></tr>
-          <tr><td>NOT, SOFIN</td><td class="time">6 h</td><td class="role">Co-PI</td></tr>
-        </tbody>
-      </table>
-      <p class="roles-note">PI: principal investigator. Co-PI: co-principal investigator. ToO: target of opportunity. Hours include every listed exposure; kiloseconds are converted to hours and nights are counted separately.</p>
+<section class="section wrap" id="publications" aria-labelledby="publications-title">
+  <div class="section-label" aria-hidden="true"><p class="rail" data-es="Publicaciones">Publications</p><span class="years-note">2022–2026</span></div>
+  <div class="section-body">
+  <div class="section-heading">
+    <h2 id="publications-title" data-es="Publicaciones seleccionadas">Selected publications</h2>
+    <a class="text-link" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-4841-8302&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" target="_blank" rel="noopener noreferrer"><span data-es="Lista completa en NASA ADS">Full publication list on NASA ADS</span></a>
+  </div>
+  <div class="pub-tools" role="search" aria-label="Filter publications" data-es-label="Filtrar publicaciones">
+    <label class="search">
+      <svg aria-hidden="true" class="icon icon-search"><use href="#search"/></svg><input id="paper-search" aria-label="Search publications" data-es-label="Buscar publicaciones" autocomplete="off" placeholder="Title, author, object or journal" data-es-placeholder="Título, autor, objeto o revista" type="search">
+    </label>
+    <label class="select">
+      <select id="paper-role" aria-label="Authorship" data-es-label="Autoría">
+        <option value="all" data-es="Todos los artículos">All papers</option>
+        <option value="first" data-es="Primer autor">First author</option>
+        <option value="co" data-es="Coautor">Co-author</option>
+      </select>
+      <svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg>
+    </label>
+    <div class="years" role="group" aria-label="Publication year" data-es-label="Año de publicación">
+      <button type="button" aria-pressed="true" data-year="all" data-es="Todos">All years</button>
+      <button type="button" aria-pressed="false" data-year="2026">2026</button>
+      <button type="button" aria-pressed="false" data-year="2025">2025</button>
+      <button type="button" aria-pressed="false" data-year="2024">2024</button>
+      <button type="button" aria-pressed="false" data-year="2023">2023</button>
+      <button type="button" aria-pressed="false" data-year="2022">2022</button>
     </div>
   </div>
+  <div class="result-meta">
+    <p id="paper-count" role="status" aria-atomic="true">16 papers, 7 as first author</p>
+    <button class="clear-filters text-link" type="button" data-es="Borrar filtros" hidden>Clear filters</button>
+  </div>
+  <div class="paper-list" id="papers">
+    <article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s41550-026-03005-2">A self-shadowing black hole accretion disk at sub-Eddington luminosities</a></h3>
+    <div class="paper-info"><span><span data-es="Nature Astronomy, 22 de octubre de 2026">Nature Astronomy, published 22 October 2026</span></span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>M. Armas Padilla, T. Muñoz-Darias, J. Sánchez-Sierras, M. Shidatsu, D. Mata Sánchez, V. A. Cúneo, <b>E. A. Saavedra</b>, A. Ambrifi, M. C. Baglio, J. Casares, J. M. Corral-Santana, R. P. Fender, J. A. Fernández-Ontiveros, G. Ponti, D. M. Russell, M. A. P. Torres, Y. Ueda, F. M. Vincentelli, I. Yanes-Rizo.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://www.nature.com/articles/s41550-026-03005-2" target="_blank" rel="noopener noreferrer" aria-label="Journal · A self-shadowing black hole accretion disk at sub-Eddington luminosities" data-es-label="Revista · A self-shadowing black hole accretion disk at sub-Eddington luminosities"><span data-es="Revista">Journal</span></a><a href="https://www.iac.es/en/outreach/news/shadow-cast-black-holes-disc-reveals-how-it-devours-matter" target="_blank" rel="noopener noreferrer" aria-label="Press release · A self-shadowing black hole accretion disk at sub-Eddington luminosities" data-es-label="Nota de prensa · A self-shadowing black hole accretion disk at sub-Eddington luminosities"><span data-es="Nota de prensa">Press release</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260900990M/abstract">A Galactic microblazar as a potential accelerator of ultra-high-energy particles</a></h3>
+    <div class="paper-info"><span><span data-es="Astronomy &amp; Astrophysics, en prensa">Astronomy &amp; Astrophysics, in press</span></span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>J. Martí, P. L. Luque-Escamilla, B. Marcote, L. Abaroa, A. Aguasca-Cabot, J. A. Combi, G. E. Romero, J. M. Paredes, F. García, F. Fogantini, <b>E. A. Saavedra</b>, D. del Ser, J. van den Eijnden.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260900990M/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · A Galactic microblazar as a potential accelerator of ultra-high-energy particles" data-es-label="ADS · A Galactic microblazar as a potential accelerator of ultra-high-energy particles"><span data-es="ADS">ADS</span></a><a href="https://phys.org/news/2026-09-milky-microblazar-fastest-particles-galaxy.html" target="_blank" rel="noopener noreferrer" aria-label="Press release · A Galactic microblazar as a potential accelerator of ultra-high-energy particles" data-es-label="Nota de prensa · A Galactic microblazar as a potential accelerator of ultra-high-energy particles"><span data-es="Nota de prensa">Press release</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260805421M/abstract">The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars</a></h3>
+    <div class="paper-info"><span><span data-es="Astronomy &amp; Astrophysics, 713, L11, carta">Astronomy &amp; Astrophysics, 713, L11, Letter</span></span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>C. Martínez-Sebastián, R. Gamen, O. G. Benvenuto, <b>E. A. Saavedra</b>, M. Carretero-Castrillo, M. Contreras, G. Holgado, J. Maíz Apellániz, S. Simón-Díaz.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260805421M/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars" data-es-label="ADS · The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars"><span data-es="ADS">ADS</span></a><a href="https://www.iac.es/en/outreach/news/research-led-iac-reveals-massive-stars-inherit-their-composition-hidden-companions" target="_blank" rel="noopener noreferrer" aria-label="IAC press release · The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars" data-es-label="Nota de prensa del IAC · The IACOB project. XVIII. Prevalence of short-period binaries among Galactic He-rich O stars"><span data-es="Nota de prensa">Press release</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract">Superorbital variability in the quiescent black hole X-ray transient A0620–00</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 713, A182</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, R. Alonso, T. Muñoz-Darias, J. Casares, M. A. P. Torres, M. Armas Padilla, J. F. Steiner, D. M. Russell, G. J. Escobar, F. García, F. Lewis, D. Mata Sánchez, P. Rodríguez-Gil.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · Superorbital variability in the quiescent black hole X-ray transient A0620–00" data-es-label="ADS · Superorbital variability in the quiescent black hole X-ray transient A0620–00"><span data-es="ADS">ADS</span></a><a href="https://docs.google.com/presentation/d/1aZE5b6IUlIgGxcx32-3k-L3OJRDegj6Dyan092gYJF0/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Poster · Superorbital variability in the quiescent black hole X-ray transient A0620–00" data-es-label="Póster · Superorbital variability in the quiescent black hole X-ray transient A0620–00"><span data-es="Póster">Poster</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260611133S/abstract">Resolving SLX 1744-299 and SLX 1744-300 in the hard X-ray band: implications for their ultracompact nature</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 711, A214</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, M. Armas Padilla, T. Muñoz-Darias.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260611133S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · Resolving SLX 1744-299 and SLX 1744-300 in the hard X-ray band: implications for their ultracompact nature" data-es-label="ADS · Resolving SLX 1744-299 and SLX 1744-300 in the hard X-ray band: implications for their ultracompact nature"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260310331C/abstract">A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1</a></h3>
+    <div class="paper-info"><span><span data-es="Astronomy &amp; Astrophysics, 707, L20, carta">Astronomy &amp; Astrophysics, 707, L20, Letter</span></span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>N. Cruz-Sanchez, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi, M. Bachetti, M. Imbrogno, L. Sidoli, A. Marino.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260310331C/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1" data-es-label="ADS · A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1"><span data-es="ADS">ADS</span></a><a href="https://www.aanda.org/2026-highlights/3170" target="_blank" rel="noopener noreferrer" aria-label="A&amp;A highlight · A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1" data-es-label="Destacado en A&amp;A · A candidate proton cyclotron feature in the ultraluminous X-ray source NGC 4656 ULX-1"><span data-es="Destacado en A&amp;A">A&amp;A highlight</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194">Constraints on cyclotron features and accretion regime in the high-mass X-ray binary 4U 1700–37 from NuSTAR</a></h3>
+    <div class="paper-info"><span>Journal of High Energy Astrophysics, 52, 100567</span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>L. West Ocampo, F. A. Fogantini, <b>E. A. Saavedra</b>, J. A. Combi, F. García, P. L. Luque Escamilla, J. Martí, S. Chaty, J. F. Albacete Colombo.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194" target="_blank" rel="noopener noreferrer" aria-label="Journal · Constraints on cyclotron features and accretion regime in the high-mass X-ray binary 4U 1700–37 from NuSTAR" data-es-label="Revista · Constraints on cyclotron features and accretion regime in the high-mass X-ray binary 4U 1700–37 from NuSTAR"><span data-es="Revista">Journal</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2026">
+  <div class="paper-date">2026</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2025arXiv251113686C/abstract">The hard ultraluminous state of NGC 5055 ULX X-1</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 705, A136</span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>N. Cruz-Sanchez, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv251113686C/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · The hard ultraluminous state of NGC 5055 ULX X-1" data-es-label="ADS · The hard ultraluminous state of NGC 5055 ULX X-1"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2025">
+  <div class="paper-date">2025</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.103S/abstract">The orbital period and inclination of the neutron star X-ray transient MAXI J1807+132</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 702, A103</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, T. Muñoz-Darias, M. A. P. Torres, I. V. Yanes-Rizo, M. Armas Padilla, A. Álvarez-Hernández, J. Casares, D. Mata Sánchez, S. K. Rout, S. Navarro.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.103S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · The orbital period and inclination of the neutron star X-ray transient MAXI J1807+132" data-es-label="ADS · The orbital period and inclination of the neutron star X-ray transient MAXI J1807+132"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2025">
+  <div class="paper-date">2025</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2025arXiv250320050L/abstract">GX 340+0: In and Out of Focus</a></h3>
+    <div class="paper-info"><span>The Astrophysical Journal, 994, 169</span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>S. Li, R. M. Ludlam, D. J. K. Buisson, M. Sudha, S. Rossland, G. Mastroserio, M. C. Brumback, J. A. García, B. W. Grefenstette, F. La Monaca, <b>E. A. Saavedra</b>, A. Di Marco.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250320050L/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · GX 340+0: In and Out of Focus" data-es-label="ADS · GX 340+0: In and Out of Focus"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2025">
+  <div class="paper-date">2025</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.122C/abstract">A broadband X-ray view of the ultraluminous sources in the galaxies ESO 501-023 and IC 5052</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 693, A122</span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>N. Cruz-Sanchez, F. A. Fogantini, <b>E. A. Saavedra</b>, L. Abaroa, F. García, J. A. Combi, G. E. Romero.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.122C/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · A broadband X-ray view of the ultraluminous sources in the galaxies ESO 501-023 and IC 5052" data-es-label="ADS · A broadband X-ray view of the ultraluminous sources in the galaxies ESO 501-023 and IC 5052"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="co" data-year="2024">
+  <div class="paper-date">2024</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.121C/abstract">Simultaneous NICER and NuSTAR observations of the Ultraluminous source NGC 4190 ULX-1</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 686, A121</span><span class="authorship"><span data-es="Coautor">Co-author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p>J. A. Combi, F. A. Fogantini, <b>E. A. Saavedra</b>, G. E. Romero, L. Abaroa, F. García, P. Luque Escamilla, J. Martí, N. Cruz-Sanchez.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.121C/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · Simultaneous NICER and NuSTAR observations of the Ultraluminous source NGC 4190 ULX-1" data-es-label="ADS · Simultaneous NICER and NuSTAR observations of the Ultraluminous source NGC 4190 ULX-1"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2023">
+  <div class="paper-date">2023</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2023A%26A...680A..88S/abstract">NuSTAR and XMM-Newton observations of the binary 4FGL J1405.1-6119</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 680, A88</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, F. A. Fogantini, G. Escobar, G. E. Romero, J. A. Combi, E. Marcel.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2023A%26A...680A..88S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · NuSTAR and XMM-Newton observations of the binary 4FGL J1405.1-6119" data-es-label="ADS · NuSTAR and XMM-Newton observations of the binary 4FGL J1405.1-6119"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2023">
+  <div class="paper-date">2023</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.1848S/abstract">Achromatic rapid flares in hard X-rays in the γ-ray binary LS I +61 303</a></h3>
+    <div class="paper-info"><span>Monthly Notices of the Royal Astronomical Society, 525, 1848</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, G. E. Romero, V. Bosch-Ramon, E. Kefala.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.1848S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · Achromatic rapid flares in hard X-rays in the γ-ray binary LS I +61 303" data-es-label="ADS · Achromatic rapid flares in hard X-rays in the γ-ray binary LS I +61 303"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2023">
+  <div class="paper-date">2023</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract">Relativistic X-Ray Reflection and Photoionised Absorption in the Z-source GX 13+1</a></h3>
+    <div class="paper-info"><span>Monthly Notices of the Royal Astronomical Society, 522, 3367</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, F. Garcia, F. A. Fogantini, M. Mendez, J. A. Combi, J. Martí, P. Luque Escamilla.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · Relativistic X-Ray Reflection and Photoionised Absorption in the Z-source GX 13+1" data-es-label="ADS · Relativistic X-Ray Reflection and Photoionised Absorption in the Z-source GX 13+1"><span data-es="ADS">ADS</span></a></div>
+</article>
+<article class="paper" data-role="first" data-year="2022">
+  <div class="paper-date">2022</div>
+  <div class="paper-body">
+    <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/2022A%26A...659A..48S/abstract">A NuSTAR observation of the eclipsing binary system OAO 1657-415: The revival of the cyclotron line</a></h3>
+    <div class="paper-info"><span>Astronomy &amp; Astrophysics, 659, A48</span><span class="authorship"><span data-es="Primer autor">First author</span></span></div>
+    <details class="authors"><summary><span data-es="Autores">Authors</span><svg aria-hidden="true" class="icon icon-down"><use href="#down"/></svg></summary><p><b>E. A. Saavedra</b>, F. A. Fogantini, J. A. Combi, F. García, S. Chaty.</p></details>
+  </div>
+  <div class="paper-links"><a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...659A..48S/abstract" target="_blank" rel="noopener noreferrer" aria-label="ADS · A NuSTAR observation of the eclipsing binary system OAO 1657-415: The revival of the cyclotron line" data-es-label="ADS · A NuSTAR observation of the eclipsing binary system OAO 1657-415: The revival of the cyclotron line"><span data-es="ADS">ADS</span></a></div>
+</article>
+  </div>
+  <p class="empty" data-es="Ninguna publicación coincide con estos filtros." hidden>No papers match these filters.</p>
+  </div>
 </section>
-
-<section aria-labelledby="about-title" class="section" id="about">
-  <div class="section-layout">
-    <p class="rail" aria-hidden="true">About</p>
-    <div>
-      <h2 id="about-title">From La Plata to Tenerife.</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I am a PhD candidate at the Instituto de Astrofísica de Canarias and the Universidad de La Laguna, supervised by Montserrat Armas Padilla and Teo Muñoz-Darias.</p>
-          <p>I studied Astronomy at the Universidad Nacional de La Plata, Argentina, where I also worked as a teaching assistant before moving to Tenerife.</p>
-        </div>
+<section class="section wrap" id="observing" aria-labelledby="observing-title">
+  <div class="section-label" aria-hidden="true"><p class="rail" data-es="Observaciones">Observing</p></div>
+  <div class="section-body">
+  <h2 id="observing-title" data-es="Tiempo de observación">Observing time</h2>
+  <figure class="observatory">
+    <img src="GTC-Teide.png" alt="Gran Telescopio Canarias on La Palma, with Mount Teide above the clouds in the distance" data-es-alt="Gran Telescopio Canarias en La Palma, con el Teide al fondo sobre el mar de nubes" width="1672" height="941" loading="lazy" decoding="async">
+    <figcaption data-es="Ilustración del Gran Telescopio Canarias en La Palma, con el Teide (Tenerife) al fondo.">Illustration of the Gran Telescopio Canarias on La Palma, with Tenerife’s Mount Teide in the distance.</figcaption>
+  </figure>
+  <dl class="observing-summary">
+    <div><dt data-es="Programas">Programmes</dt><dd id="total-programmes">22</dd></div>
+    <div><dt data-es="Como investigador principal">As principal investigator</dt><dd id="total-pi">13</dd></div>
+    <div><dt data-es="Horas asignadas">Hours allocated</dt><dd id="total-hours">662</dd></div>
+    <div><dt data-es="Noches asignadas">Nights allocated</dt><dd id="total-nights">&gt;45</dd></div>
+  </dl>
+  <div class="observation-tools"><h3 data-es="Programas por observatorio">Programmes by facility</h3><button class="view-all text-link" type="button">Expand all</button></div>
+  <div class="facilities">
+    <details class="facility" open>
+  <summary><span class="facility-name">NuSTAR</span><span class="wavelength"><span data-es="Rayos X">X-ray</span></span><span class="programme-count">3 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">NuSTAR</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="47.22222222222222" data-nights=""><th scope="row"><span data-es="NGC 628 ULX1, ciclo 11">NGC 628 ULX1, Cycle 11</span></th><td>110 ks<small>+ 60 ks <a class="instrument" href="https://science.nasa.gov/mission/xmm-newton/" target="_blank" rel="noopener noreferrer">XMM-Newton</a></small></td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="50.0" data-nights=""><th scope="row"><span data-es="IRAS 18293-0941, ciclo 11">IRAS 18293-0941, Cycle 11</span></th><td>180 ks</td><td class="role">Co-PI</td></tr>
+      <tr data-hours="72.22222222222221" data-nights=""><th scope="row"><span data-es="IGR J17252-3616, ciclo 12">IGR J17252-3616, Cycle 12</span></th><td>260 ks</td><td class="role">Co-PI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://science.nasa.gov/mission/nustar/" target="_blank" rel="noopener noreferrer"><span data-es="Misión NuSTAR">NuSTAR mission</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name">Las Cumbres Observatory</span><span class="wavelength"><span data-es="Óptico">Optical</span></span><span class="programme-count">5 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">Las Cumbres Observatory</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="50.0" data-nights=""><th scope="row">ToO 2026B</th><td>50 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="90.0" data-nights=""><th scope="row">ToO 2026A</th><td>90 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="40.0" data-nights=""><th scope="row">ToO 2025B</th><td>40 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="66.0" data-nights=""><th scope="row">ToO 2025A</th><td>66 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="50.0" data-nights=""><th scope="row">ToO 2024B</th><td>50 h</td><td class="role is-pi">PI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://lco.global/observatory/instruments/" target="_blank" rel="noopener noreferrer"><span data-es="Instrumentos de LCO">LCO instruments</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name">GTC</span><span class="wavelength"><span data-es="Óptico">Optical</span></span><span class="programme-count">4 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">GTC</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="48.75" data-nights=""><th scope="row">SS433, <a class="instrument" href="https://www.gtc.iac.es/instruments/hipercam/hipercam.php" target="_blank" rel="noopener noreferrer">HiPERCAM</a><small><span data-es="Observaciones simultáneas con">Simultaneous observations with</span> <a class="instrument" href="https://science.nasa.gov/mission/nustar/" target="_blank" rel="noopener noreferrer">NuSTAR</a>, <a class="instrument" href="https://www.esa.int/cs/articles/about-us/directorates/science/einstein-probe-factsheet" target="_blank" rel="noopener noreferrer">Einstein Probe</a>, <a class="instrument" href="https://telescope.livjm.ac.uk/TelInst/Inst/" target="_blank" rel="noopener noreferrer">LT</a> <span data-es="y">and</span> <a class="instrument" href="https://www.caha.es/" target="_blank" rel="noopener noreferrer">Calar Alto</a></small></th><td><span data-es="9,75 h">9.75 h</span><small><span data-es="48,75 h entre los cinco observatorios">48.75 h across five facilities</span></small></td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="8.35" data-nights=""><th scope="row">V1405 Cas, <a class="instrument" href="https://www.gtc.iac.es/instruments/hipercam/hipercam.php" target="_blank" rel="noopener noreferrer">HiPERCAM</a></th><td><span data-es="8,35 h">8.35 h</span></td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="7.0" data-nights=""><th scope="row">4U 1822-00, <a class="instrument" href="https://www.gtc.iac.es/instruments/hipercam/hipercam.php" target="_blank" rel="noopener noreferrer">HiPERCAM</a></th><td>7 h</td><td class="role">Co-PI</td></tr>
+      <tr data-hours="60.0" data-nights=""><th scope="row">ToO, <a class="instrument" href="https://www.gtc.iac.es/instruments/osiris/" target="_blank" rel="noopener noreferrer">OSIRIS</a></th><td><span data-es="10 h por semestre, 2024–2026">10 h per semester, 2024–2026</span></td><td class="role">Co-PI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://www.gtc.iac.es/instruments/instrumentation.php" target="_blank" rel="noopener noreferrer"><span data-es="Instrumentos del GTC">GTC instruments</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name">Liverpool Telescope</span><span class="wavelength"><span data-es="Óptico">Optical</span></span><span class="programme-count">3 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">Liverpool Telescope</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="20.0" data-nights=""><th scope="row">ToO 2026A/B</th><td>20 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="20.0" data-nights=""><th scope="row">ToO 2025A/B</th><td>20 h</td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="20.0" data-nights=""><th scope="row">ToO 2024A/B</th><td>20 h</td><td class="role is-pi">PI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://telescope.livjm.ac.uk/TelInst/Inst/" target="_blank" rel="noopener noreferrer"><span data-es="Instrumentos del Liverpool Telescope">Liverpool Telescope instruments</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name">ESO</span><span class="wavelength"><span data-es="Óptico / IR cercano">Optical / NIR</span></span><span class="programme-count">2 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">ESO</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="0.0" data-nights="3"><th scope="row"><a class="instrument" href="https://www.eso.org/public/teles-instr/lasilla/ntt/" target="_blank" rel="noopener noreferrer">NTT</a>, <a class="instrument" href="https://vikdhillon.staff.shef.ac.uk/ultracam/userman/userman.html" target="_blank" rel="noopener noreferrer">ULTRACAM</a></th><td><span data-es="3 noches">3 nights</span></td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="0.0" data-nights=""><th scope="row"><a class="instrument" href="https://www.eso.org/public/teles-instr/paranal-observatory/vlt/" target="_blank" rel="noopener noreferrer">VLT</a>, ToO <a class="instrument" href="https://www.eso.org/sci/facilities/paranal/instruments/xshooter.html" target="_blank" rel="noopener noreferrer">X-SHOOTER</a></th><td>—</td><td class="role">Co-PI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://www.eso.org/sci/facilities.html" target="_blank" rel="noopener noreferrer"><span data-es="Telescopios de ESO">ESO telescopes</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name">Gemini</span><span class="wavelength"><span data-es="Óptico / IR cercano">Optical / NIR</span></span><span class="programme-count">2 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only">Gemini</caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="3.2" data-nights=""><th scope="row"><a class="instrument" href="https://www2.gemini.edu/instrumentation/flamingos-2/capability" target="_blank" rel="noopener noreferrer">FLAMINGOS-2</a></th><td><span data-es="3,2 h">3.2 h</span></td><td class="role">Co-PI</td></tr>
+      <tr data-hours="3" data-nights=""><th scope="row"><a class="instrument" href="https://www2.gemini.edu/instrumentation/ghost/capabilities" target="_blank" rel="noopener noreferrer">GHOST</a></th><td>3 h</td><td class="role">dPI</td></tr>
+    </tbody>
+  </table>
+  <a class="facility-guide" href="https://www2.gemini.edu/instrumentation" target="_blank" rel="noopener noreferrer"><span data-es="Instrumentos de Gemini">Gemini instruments</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</details>
+<details class="facility">
+  <summary><span class="facility-name"><span data-es="Otros telescopios">Other facilities</span></span><span class="wavelength"><span data-es="Óptico">Optical</span></span><span class="programme-count">3 <span data-es="programas">programmes</span></span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+  <table>
+    <caption class="sr-only"><span data-es="Otros telescopios">Other facilities</span></caption>
+    <thead><tr><th scope="col"><span data-es="Programa u objeto">Programme or target</span></th><th scope="col"><span data-es="Tiempo asignado">Allocated time</span></th><th scope="col"><span data-es="Rol">Role</span></th></tr></thead>
+    <tbody>
+      <tr data-hours="0.0" data-nights="&gt;30"><th scope="row"><a class="instrument" href="https://casleo.conicet.gov.ar/js/" target="_blank" rel="noopener noreferrer">CASLEO, JS</a><small><span data-es="Telescopio Jorge Sahade">Jorge Sahade Telescope</span></small></th><td><span data-es="&gt; 30 noches">&gt; 30 nights</span></td><td class="role is-pi">PI</td></tr>
+      <tr data-hours="0" data-nights="12"><th scope="row"><a class="instrument" href="https://fys.kuleuven.be/ster/instruments/the-mercator-telescope" target="_blank" rel="noopener noreferrer">Mercator</a>, <a class="instrument" href="https://fys.kuleuven.be/ster/instruments/the-hermes-spectrograph" target="_blank" rel="noopener noreferrer">HERMES</a></th><td><span data-es="12 noches">12 nights</span></td><td class="role">Co-PI</td></tr>
+      <tr data-hours="6.0" data-nights=""><th scope="row"><a class="instrument" href="https://www.not.iac.es/" target="_blank" rel="noopener noreferrer">NOT</a>, <a class="instrument" href="https://www.not.iac.es/instruments/sofin/" target="_blank" rel="noopener noreferrer">SOFIN</a></th><td>6 h</td><td class="role">Co-PI</td></tr>
+    </tbody>
+  </table>
+</details>
+  </div>
+  <p class="notes" data-es="PI y Co-PI son las siglas en inglés de investigador principal y coinvestigador principal. ToO indica una observación de oportunidad. Para las observaciones simultáneas se suma el tiempo de cada telescopio. El total se redondea a la hora más cercana tras convertir los kilosegundos a horas. Las noches se cuentan aparte.">PI stands for principal investigator, Co-PI for co-principal investigator and ToO for target of opportunity. For simultaneous observations, the total includes time on each telescope. The total is rounded to the nearest hour after converting kiloseconds to hours. Nights are counted separately.</p>
+  </div>
+</section>
+<section class="section wrap" id="about" aria-labelledby="about-title">
+  <div class="section-label" aria-hidden="true"><p class="rail" data-es="Sobre mí">About</p></div>
+  <div class="section-body">
+  <div class="about-grid">
+    <div class="about-copy">
+      <h2 id="about-title" data-es="De La Plata a Tenerife.">From La Plata to Tenerife.</h2>
+      <p data-es="Estudié Astronomía en la Universidad Nacional de La Plata, en Argentina. Allí también fui ayudante de cátedra antes de mudarme a Tenerife.">I studied astronomy at the Universidad Nacional de La Plata in Argentina. I also worked there as a teaching assistant before moving to Tenerife.</p>
+      <p data-es="Actualmente curso el doctorado en el Instituto de Astrofísica de Canarias y la Universidad de La Laguna, bajo la dirección de Montserrat Armas Padilla y Teo Muñoz-Darias.">I’m pursuing my PhD at the Instituto de Astrofísica de Canarias and the Universidad de La Laguna, under the supervision of Montserrat Armas Padilla and Teo Muñoz-Darias.</p>
+      <div class="about-links">
+        <button class="text-link print-profile" type="button"><span data-es="Imprimir perfil académico">Print academic profile</span></button>
       </div>
-
-      <div class="cv-block">
-        <h3>Background</h3>
-        <ol class="timeline" id="timeline">
-          <li><span class="timeline-date">2024–present</span><div><h4>PhD candidate in Astrophysics</h4><p>Instituto de Astrofísica de Canarias and Universidad de La Laguna, Spain</p></div></li>
-          <li><span class="timeline-date">2022–2023</span><div><h4>Teaching assistant</h4><p>Universidad Nacional de La Plata, Argentina</p></div></li>
-          <li><span class="timeline-date">2017–2023</span><div><h4>BSc and MSc in Astronomy</h4><p>Universidad Nacional de La Plata, Argentina. X-ray binaries and compact objects</p></div></li>
+    </div>
+    <div class="background-folds">
+      <details class="fold"><summary><span data-es="Formación y experiencia">Education and experience</span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+<ol class="timeline" id="timeline">
+          <li><span class="timeline-date"><span data-es="Desde 2024">2024–present</span></span><div><h4><span data-es="Doctorando en Astrofísica">PhD candidate in Astrophysics</span></h4><p><span data-es="Instituto de Astrofísica de Canarias y Universidad de La Laguna, España">Instituto de Astrofísica de Canarias and Universidad de La Laguna, Spain</span></p></div></li>
+          <li><span class="timeline-date">2022–2023</span><div><h4><span data-es="Ayudante de cátedra">Teaching assistant</span></h4><p>Universidad Nacional de La Plata, Argentina</p></div></li>
+          <li><span class="timeline-date">2017–2023</span><div><h4><span data-es="Grado y máster en Astronomía">BSc and MSc in Astronomy</span></h4><p><span data-es="Universidad Nacional de La Plata, Argentina. Binarias de rayos X y objetos compactos">Universidad Nacional de La Plata, Argentina. X-ray binaries and compact objects</span></p></div></li>
         </ol>
-      </div>
-
-      <div class="cv-block" id="research-stays">
-        <h3>Research stays</h3>
-        <ul class="stay-list">
-          <li><span class="stay-year">2026</span><span class="stay-place">University of Amsterdam, Netherlands<small>With Nathalie Degenaar</small></span><span class="stay-duration">1 month</span></li>
-          <li><span class="stay-year">2026</span><span class="stay-place">Observatorio de La Plata, Argentina<small>With Federico García</small></span><span class="stay-duration">2.5 months</span></li>
-          <li><span class="stay-year">2025</span><span class="stay-place">Observatorio de La Plata, Argentina<small>With Federico García</small></span><span class="stay-duration">2.5 months</span></li>
+</details>
+<details class="fold" id="research-stays"><summary><span data-es="Estancias de investigación">Research visits</span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+<ul class="stay-list">
+          <li><span class="stay-year">2026</span><span class="stay-place"><span data-es="Universidad de Ámsterdam, Países Bajos">University of Amsterdam, Netherlands</span><small><span data-es="Con Nathalie Degenaar">With Nathalie Degenaar</span></small></span><span class="stay-duration"><span data-es="1 mes">1 month</span></span></li>
+          <li><span class="stay-year">2026</span><span class="stay-place">Observatorio de La Plata, Argentina<small><span data-es="Con Federico García">With Federico García</span></small></span><span class="stay-duration"><span data-es="2,5 meses">2.5 months</span></span></li>
+          <li><span class="stay-year">2025</span><span class="stay-place">Observatorio de La Plata, Argentina<small><span data-es="Con Federico García">With Federico García</span></small></span><span class="stay-duration"><span data-es="2,5 meses">2.5 months</span></span></li>
         </ul>
-      </div>
-
-      <div class="activity-grid" id="activity">
-        <div>
-          <h3>Selected conferences</h3>
-          <ul class="talk-list">
-            <li><span class="talk-kind">Poster and flash talk</span><span><span class="talk-title">A superorbital modulation connecting the quiescent states of A0620–00</span><small class="talk-meta">The many tones of accretion, Cefalù, Italy (2026)</small></span></li>
-            <li><span class="talk-kind">Poster and flash talk</span><span><span class="talk-title">The hunting of ultracompact X-ray binaries</span><small class="talk-meta">Vasto Accretion Meeting, Vasto, Italy (2025)</small></span></li>
-            <li><span class="talk-kind">Talk</span><span><span class="talk-title">Relativistic X-ray reflection in GX 13+1</span><small class="talk-meta">65th AAA Meeting (2023)</small></span></li>
-            <li><span class="talk-kind">Talk</span><span><span class="talk-title">Ion tori around f(R)-Kerr black holes</span><small class="talk-meta">64th AAA Meeting (2022)</small></span></li>
-            <li><span class="talk-kind">Poster</span><span><span class="talk-title">LS I +61°303 in high-energy X-rays</span><small class="talk-meta">64th AAA Meeting (2022)</small></span></li>
-            <li><span class="talk-kind">Poster</span><span><span class="talk-title">A NuSTAR view of SS433</span><small class="talk-meta">Heidelberg</small></span></li>
-            <li><span class="talk-kind">Poster</span><span><span class="talk-title">NuSTAR/NICER view of 4U 0114+65</span><small class="talk-meta">Heidelberg</small></span></li>
+</details>
+<details class="fold" id="activity"><summary><span data-es="Participaciones en congresos">Selected conference contributions</span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+<ul class="talk-list">
+            <li><span class="talk-kind"><span data-es="Póster y charla breve">Poster and flash talk</span></span><span><span class="talk-title">A superorbital modulation connecting the quiescent states of A0620–00</span><small class="talk-meta"><span data-es="The many tones of accretion, Cefalù, Italia (2026)">The many tones of accretion, Cefalù, Italy (2026)</span></small></span></li>
+            <li><span class="talk-kind"><span data-es="Póster y charla breve">Poster and flash talk</span></span><span><span class="talk-title">The hunting of ultracompact X-ray binaries</span><small class="talk-meta"><span data-es="Vasto Accretion Meeting, Vasto, Italia (2025)">Vasto Accretion Meeting, Vasto, Italy (2025)</span></small></span></li>
+            <li><span class="talk-kind"><span data-es="Charla">Talk</span></span><span><span class="talk-title">Relativistic X-ray reflection in GX 13+1</span><small class="talk-meta"><span data-es="65.ª reunión de la AAA (2023)">65th AAA Meeting (2023)</span></small></span></li>
+            <li><span class="talk-kind"><span data-es="Charla">Talk</span></span><span><span class="talk-title">Ion tori around f(R)-Kerr black holes</span><small class="talk-meta"><span data-es="64.ª reunión de la AAA (2022)">64th AAA Meeting (2022)</span></small></span></li>
+            <li><span class="talk-kind"><span data-es="Póster">Poster</span></span><span><span class="talk-title">LS I +61°303 in high-energy X-rays</span><small class="talk-meta"><span data-es="64.ª reunión de la AAA (2022)">64th AAA Meeting (2022)</span></small></span></li>
+            <li><span class="talk-kind"><span data-es="Póster">Poster</span></span><span><span class="talk-title">A NuSTAR view of SS433</span><small class="talk-meta">Heidelberg</small></span></li>
+            <li><span class="talk-kind"><span data-es="Póster">Poster</span></span><span><span class="talk-title">NuSTAR/NICER view of 4U 0114+65</span><small class="talk-meta">Heidelberg</small></span></li>
           </ul>
-        </div>
-        <div>
-          <h3>Teaching</h3>
-          <p class="teaching-place"><strong>Teaching assistant, 2022–2023</strong>Universidad Nacional de La Plata</p>
-          <ul class="course-list"><li>General Astronomy</li><li>Physics I and II</li><li>Calculus I and II</li><li>Differential Equations</li><li>University admission course</li></ul>
-        </div>
-      </div>
-      <button class="text-link print-profile" type="button">Print academic profile</button>
+</details>
+<details class="fold"><summary><span data-es="Docencia">Teaching</span><svg aria-hidden="true" class="icon icon-plus"><use href="#plus"/></svg></summary>
+<p class="teaching-place"><strong><span data-es="Ayudante de cátedra, 2022–2023">Teaching assistant, 2022–2023</span></strong>Universidad Nacional de La Plata</p><ul class="course-list"><li><span data-es="Astronomía General">General Astronomy</span></li><li><span data-es="Física I y II">Physics I and II</span></li><li><span data-es="Cálculo I y II">Calculus I and II</span></li><li><span data-es="Ecuaciones Diferenciales">Differential Equations</span></li><li><span data-es="Curso de ingreso universitario">University entrance course</span></li></ul>
+</details>
     </div>
   </div>
+  </div>
 </section>
-
-</div>
-
-<section aria-labelledby="contact-title" class="contact-section" id="contact">
-  <div class="wrap section-layout">
-    <p class="rail" aria-hidden="true">Contact</p>
-    <div class="contact-body">
-      <div class="contact-head">
-        <h2 id="contact-title">Write to me</h2>
-        <a class="email" href="mailto:saavedra@iac.es">saavedra@iac.es</a>
+<section id="contact" class="section wrap contact" aria-labelledby="contact-title">
+  <div class="section-label"><h2 class="rail" id="contact-title" data-es="Contacto">Contact</h2></div>
+  <div class="contact-grid">
+      <div>
+        <div class="email-row">
+          <a class="email" href="mailto:saavedra@iac.es">saavedra@iac.es</a>
+          <button type="button" class="copy icon-button" aria-label="Copy email address" data-es-label="Copiar dirección de correo"><svg aria-hidden="true" class="icon icon-copy"><use href="#copy"/></svg><svg aria-hidden="true" class="icon icon-check"><use href="#check"/></svg></button>
+          <span class="copy-status" role="status"></span>
+        </div>
+        <p>Instituto de Astrofísica de Canarias<br><span data-es="La Laguna, Tenerife, España">La Laguna, Tenerife, Spain</span></p>
+        <p class="local"><span data-es="Hora local">Local time</span> <time id="clock"></time></p>
       </div>
-      <p class="contact-location">Instituto de Astrofísica de Canarias<br/>La Laguna, Tenerife, Spain</p>
-      <ul class="profile-links">
-        <li><a href="https://orcid.org/0000-0003-4841-8302" rel="noopener noreferrer" target="_blank"><span>ORCID<small>0000-0003-4841-8302</small></span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://scholar.google.com/citations?user=5KqUTOoAAAAJ" rel="noopener noreferrer" target="_blank">Google Scholar <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-4841-8302&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" rel="noopener noreferrer" target="_blank">NASA ADS <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://x.com/enzosaave" rel="noopener noreferrer" target="_blank"><span>X<small>@enzosaave</small></span><span aria-hidden="true">↗</span></a></li>
+      <ul class="profiles">
+        <li><a href="https://orcid.org/0000-0003-4841-8302" rel="noopener noreferrer" target="_blank">ORCID <small>0000-0003-4841-8302</small></a></li>
+        <li><a href="https://scholar.google.com/citations?user=5KqUTOoAAAAJ" rel="noopener noreferrer" target="_blank">Google Scholar</a></li>
+        <li><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-4841-8302&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" rel="noopener noreferrer" target="_blank">NASA ADS</a></li>
+        <li><a href="https://x.com/enzosaave" rel="noopener noreferrer" target="_blank">X <small>@enzosaave</small></a></li>
       </ul>
-    </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><span>© 2026 Enzo A. Saavedra</span><a href="#top">Back to top</a></div></footer>
-  <script>
-    (() => {
-      'use strict';
-      const root = document.documentElement;
+<footer>
+  <div class="wrap">
+    <p>© 2026 Enzo A. Saavedra</p>
+    <a href="#top" data-es="Volver arriba">Back to top</a>
+  </div>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, root = document) => root.querySelector(s);
+  const all = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const html = document.documentElement;
+  const header = $('.site-header');
+  const nav = $('#navigation');
+  const menu = $('.mobile-menu');
+  const themeSwitch = $('.theme-switch');
+  const languageButtons = all('[data-locale]');
+  const mobile = matchMedia('(max-width:920px)');
+  const sections = all('main section[id]');
+  const navLinks = all('a', nav);
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let lang = 'en';
+  let printing = false;
+  const t = (en, es) => lang === 'es' ? es : en;
 
-      /* Theme: follows the system until the visitor chooses. */
-      const themeButton = document.querySelector('.theme-button');
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      const systemDark = matchMedia('(prefers-color-scheme: dark)');
-      const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-      function updateThemeControl() {
-        const dark = currentTheme() === 'dark';
-        const label = `Switch to ${dark ? 'light' : 'dark'} theme`;
-        themeButton.setAttribute('aria-label', label);
-        themeButton.title = label;
-        themeMeta.content = dark ? '#101010' : '#ffffff';
+  function store(key, value) {
+    try { localStorage.setItem('enzo-' + key, value); } catch {}
+  }
+  function stored(key) {
+    try { return localStorage.getItem('enzo-' + key); } catch { return null; }
+  }
+
+  // Site navigation
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+  }
+  menu.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) || event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+
+  let pending = false;
+  function refreshHeader() {
+    pending = false;
+    header.classList.toggle('scrolled', scrollY > 26);
+    const bottom = scrollY + innerHeight >= html.scrollHeight - 4;
+    let active = '';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 121) active = section.id;
+    }
+    if (bottom) active = 'contact';
+    navLinks.forEach(link => {
+      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function queueHeader() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(refreshHeader);
+    }
+  }
+  addEventListener('scroll', queueHeader, {passive:true});
+  addEventListener('resize', queueHeader);
+  if (window.ResizeObserver) new ResizeObserver(queueHeader).observe(document.body);
+
+  function describeTheme() {
+    const light = html.dataset.theme === 'light';
+    themeSwitch.title = light ? t('Use dark theme', 'Activar tema oscuro') : t('Use light theme', 'Activar tema claro');
+    themeSwitch.setAttribute('aria-label', themeSwitch.title);
+    $('meta[name="theme-color"]').content = light ? '#ffffff' : '#111111';
+  }
+  themeSwitch.addEventListener('click', () => {
+    html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light';
+    store('theme', html.dataset.theme);
+    describeTheme();
+  });
+
+  systemTheme.addEventListener('change', event => {
+    if (stored('theme')) return;
+    html.dataset.theme = event.matches ? 'dark' : 'light';
+    describeTheme();
+  });
+
+  // Use the Canaries' time zone year round, including changes to summer time.
+  const clock = $('#clock');
+  const clockFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone:'Atlantic/Canary', hourCycle:'h23', hour:'2-digit', minute:'2-digit'
+  });
+  let timer;
+  function updateClock() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const time = clockFormat.format(Date.now());
+    clock.textContent = time;
+    clock.dateTime = time;
+    const interval = 60000;
+    timer = setTimeout(updateClock, interval - Date.now() % interval + 10);
+  }
+  document.addEventListener('visibilitychange', updateClock);
+  updateClock();
+
+  // A paper stays searchable even with its author list folded.
+  const paperList = $('.paper-list');
+  const papers = all('.paper', paperList).sort((a,b) => +b.dataset.year - +a.dataset.year);
+  papers.forEach(el => paperList.append(el));
+  const input = $('#paper-search');
+  const role = $('#paper-role');
+  const years = all('.years button');
+  const clear = $('.clear-filters');
+  const normalise = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[−–—]/g, '-').replace(/\s+/g,' ').toLowerCase().trim();
+  const index = papers.map(paper => normalise([paper.dataset.year, $('h3',paper).textContent,
+    $('.paper-info',paper).textContent, $('.authors p',paper).textContent,
+    ...all('[data-es]',paper).map(el=>el.dataset.es)].join(' ')));
+  let selectedYear = 'all';
+
+  function filterPapers() {
+    const terms = normalise(input.value).split(' ').filter(Boolean);
+    const filtered = terms.length > 0 || role.value !== 'all' || selectedYear !== 'all';
+    const counts = {all:0};
+    let count = 0, first = 0, previousYear = '';
+    papers.forEach((paper,i) => {
+      const {year} = paper.dataset;
+      const relevant = (role.value === 'all' || paper.dataset.role === role.value)
+        && terms.every(term => index[i].includes(term));
+      // A year button shows how many papers would appear if selected.
+      if (relevant) {
+        counts.all++;
+        counts[year] = (counts[year] || 0) + 1;
       }
-      themeButton.addEventListener('click', () => {
-        const theme = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = theme;
-        try { localStorage.setItem('enzo-theme', theme); } catch (_) {}
-        updateThemeControl();
-      });
-      if (systemDark.addEventListener) systemDark.addEventListener('change', updateThemeControl);
-      updateThemeControl();
+      paper.hidden = !relevant || (selectedYear !== 'all' && year !== selectedYear);
+      paper.classList.toggle('year-start', !paper.hidden && year !== previousYear);
+      if (paper.hidden) return;
+      previousYear = year;
+      count++;
+      if (paper.dataset.role === 'first') first++;
+    });
+    const label = n => n + ' ' + t(n === 1 ? 'paper' : 'papers', n === 1 ? 'artículo' : 'artículos');
+    years.forEach(el => {
+      const {year} = el.dataset;
+      const n = counts[year] || 0;
+      el.dataset.count = String(n);
+      el.setAttribute('aria-label', el.textContent + ', ' + label(n));
+      el.setAttribute('aria-pressed',String(year === selectedYear));
+    });
+    $('#paper-count').textContent = label(count) + ', ' + first + t(' as first author', ' como primer autor');
+    $('.empty').hidden = count !== 0;
+    clear.hidden = !filtered;
+  }
+  years.forEach(el => el.addEventListener('click', () => {
+    selectedYear = el.dataset.year;
+    filterPapers();
+  }));
+  input.addEventListener('input', filterPapers);
+  role.addEventListener('change', filterPapers);
+  clear.addEventListener('click', () => {
+    input.value = '';
+    role.value = selectedYear = 'all';
+    filterPapers();
+    input.focus();
+  });
 
-      /* Mobile menu */
-      const menuButton = document.querySelector('.menu-toggle');
-      const nav = document.querySelector('.nav');
-      const mobile = matchMedia('(max-width: 760px)');
-      function setMenu(open) {
-        nav.classList.toggle('is-open', open);
-        menuButton.setAttribute('aria-expanded', String(open));
-        menuButton.textContent = open ? 'Close' : 'Menu';
-      }
-      menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); }
-      });
-      document.addEventListener('click', event => {
-        if (!event.target.closest('.header-inner') && mobile.matches) setMenu(false);
-      });
-      if (mobile.addEventListener) mobile.addEventListener('change', () => setMenu(false));
+  // Hours are per programme, including simultaneous exposures. Nights remain a separate quantity.
+  const facilities = all('.facility');
+  const programmes = all('.facility tbody tr');
+  const total = programmes.reduce((sum,row) => {
+    sum.hours += Number(row.dataset.hours);
+    sum.nights += Number(row.dataset.nights.replace('>', ''));
+    if (row.dataset.nights.startsWith('>')) sum.lowerBound = true;
+    if ($('.role', row).textContent.trim() === 'PI') sum.pi++;
+    return sum;
+  },{hours:0,nights:0,pi:0,lowerBound:false});
+  $('#total-programmes').textContent = programmes.length;
+  $('#total-pi').textContent = total.pi;
+  $('#total-nights').textContent = (total.lowerBound ? '>' : '') + total.nights;
+  $('#total-hours').textContent = Math.round(total.hours);
+  const toggleAll = $('.view-all');
+  function labelToggleAll() {
+    const open = facilities.every(el => el.open);
+    toggleAll.textContent = open ? t('Collapse all','Cerrar todo') : t('Expand all','Ver todo');
+    toggleAll.setAttribute('aria-expanded',String(open));
+  }
+  facilities.forEach(el => el.addEventListener('toggle',labelToggleAll));
+  toggleAll.addEventListener('click', () => {
+    const open = !facilities.every(el => el.open);
+    facilities.forEach(el => el.open = open);
+    labelToggleAll();
+  });
 
-      /* Publications: newest first, filterable, year shown once per group. */
-      const paperList = document.querySelector('.paper-list');
-      const papers = [...paperList.querySelectorAll('.paper')];
-      papers.sort((a, b) => Number(b.dataset.year) - Number(a.dataset.year)).forEach(p => paperList.append(p));
-      const search = document.querySelector('#paper-search');
-      const role = document.querySelector('#paper-role');
-      const yearButtons = [...document.querySelectorAll('.year-filters button')];
-      const count = document.querySelector('#paper-count');
-      const empty = document.querySelector('.empty-state');
-      const normalise = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[−–—]/g, '-').toLowerCase();
-      const index = new Map(papers.map(p => [p, normalise(p.textContent)]));
-      let selectedYear = 'all';
-      function filterPapers() {
-        const terms = normalise(search.value.trim()).split(/\s+/).filter(Boolean);
-        let visible = 0, lead = 0, lastYear = null;
-        papers.forEach(p => {
-          const show = (selectedYear === 'all' || p.dataset.year === selectedYear)
-            && (role.value === 'all' || p.dataset.role === role.value)
-            && terms.every(term => index.get(p).includes(term));
-          p.hidden = !show;
-          p.classList.toggle('is-year-start', show && p.dataset.year !== lastYear);
-          if (show) { visible++; lastYear = p.dataset.year; if (p.dataset.role === 'first') lead++; }
-        });
-        count.textContent = `${visible} paper${visible === 1 ? '' : 's'}, ${lead} as first author`;
-        empty.hidden = visible !== 0;
-      }
-      yearButtons.forEach(button => button.addEventListener('click', () => {
-        selectedYear = button.dataset.year;
-        yearButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-        filterPapers();
-      }));
-      search.addEventListener('input', filterPapers);
-      role.addEventListener('change', filterPapers);
-      document.querySelector('.reset-filters').addEventListener('click', () => {
-        search.value = ''; role.value = 'all'; selectedYear = 'all';
-        yearButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === 'all')));
-        filterPapers(); search.focus();
+  // The drawing and the native disclosure controls share a selection.
+  const diagram = $('#binary-diagram');
+  const glossary = $('.glossary');
+  const components = all('.component');
+  const layers = all('[data-part]',diagram);
+  function highlight(part) {
+    if (part) diagram.dataset.active = part;
+    else delete diagram.dataset.active;
+    layers.forEach(el => el.classList.toggle('faded', !!part && part !== el.dataset.part));
+  }
+  function restoreSelection() {
+    highlight(glossary.open && !printing ? components.find(el => el.open)?.dataset.part : null);
+  }
+  components.forEach(el => {
+    const summary = $('summary',el);
+    summary.addEventListener('mouseenter',()=>highlight(el.dataset.part));
+    summary.addEventListener('focus',()=>highlight(el.dataset.part));
+    summary.addEventListener('mouseleave',restoreSelection);
+    summary.addEventListener('blur',restoreSelection);
+    el.addEventListener('toggle', () => {
+      if (printing) return;
+      if (el.open) components.forEach(other => {if (other !== el) other.open = false;});
+      restoreSelection();
+    });
+  });
+  layers.forEach(layer => {
+    const part = layer.dataset.part;
+    layer.addEventListener('mouseenter', () => highlight(part));
+    layer.addEventListener('mouseleave', restoreSelection);
+    layer.addEventListener('click', () => {
+      const target = components.find(el => el.dataset.part === part);
+      if (!target) return;
+      glossary.open = true;
+      target.open = true;
+      highlight(part);
+      requestAnimationFrame(() => {
+        if (target.getBoundingClientRect().bottom > innerHeight - 24) target.scrollIntoView({block:'center'});
       });
-      filterPapers();
+    });
+  });
+  glossary.addEventListener('toggle', restoreSelection);
+  function revealAnchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('fold')) target.open = true;
+    if (target?.id === 'timeline') target.closest('details').open = true;
+  }
+  addEventListener('hashchange',revealAnchor);
+  revealAnchor();
 
-      /* Observing summary, derived from the table so it stays correct as rows are added. */
-      const rows = [...document.querySelectorAll('.observing-table tbody tr')];
-      const number = value => Number(String(value).replace(',', '.'));
-      function hoursFromCell(cell) {
-        if (cell.dataset.hours) return number(cell.dataset.hours);
-        const raw = cell.textContent.trim().replace(/[−–—]/g, '-');
-        const recurring = raw.match(/([0-9]+(?:[.,][0-9]+)?)\s*h\s*(?:\/|per)\s*sem\w*.*?(\d{4})\s*-\s*(\d{4})/i);
-        if (recurring) return number(recurring[1]) * (Number(recurring[3]) - Number(recurring[2]) + 1) * 2;
-        let total = 0;
-        for (const m of raw.matchAll(/([0-9]+(?:[.,][0-9]+)?)\s*h\b/gi)) total += number(m[1]);
-        for (const m of raw.matchAll(/([0-9]+(?:[.,][0-9]+)?)\s*ks\b/gi)) total += number(m[1]) / 3.6;
-        return total;
-      }
-      let hours = 0, nights = 0, nightsLowerBound = false, pi = 0;
-      rows.forEach(row => {
-        const time = row.querySelector('.time');
-        if (time) {
-          hours += hoursFromCell(time);
-          const raw = time.textContent;
-          for (const m of raw.matchAll(/([0-9]+(?:[.,][0-9]+)?)\s*nights?\b/gi)) nights += number(m[1]);
-          if (/>\s*[0-9]/.test(raw)) nightsLowerBound = true;
-        }
-        if (row.querySelector('.role')?.textContent.trim() === 'PI') pi++;
-      });
-      document.querySelector('#observing-hours').textContent = `${Math.round(hours)} hours`;
-      document.querySelector('#observing-nights').textContent = `${nightsLowerBound ? 'more than ' : ''}${nights} nights`;
-      document.querySelector('#observing-programmes').textContent = `${rows.length} programmes`;
-      document.querySelector('#observing-pi').textContent = String(pi);
+  // Keep the English originals. All address, title and programme data are shared between languages.
+  const localeNodes = [];
+  for (const [key, attr] of [['data-es',null],['data-es-label','aria-label'],['data-es-placeholder','placeholder'],['data-es-alt','alt']]) {
+    for (const el of all('[' + key + ']')) {
+      localeNodes.push({el,attr,en:attr ? el.getAttribute(attr) : el.textContent,es:el.getAttribute(key)});
+    }
+  }
+  function setLanguage(next,remember=false) {
+    lang = next === 'es' ? 'es' : 'en';
+    const current = sections.find(s => s.getBoundingClientRect().top <= 120 && s.getBoundingClientRect().bottom > 120);
+    const top = current?.getBoundingClientRect().top;
+    html.lang = t('en-GB', 'es');
+    document.title = 'Enzo A. Saavedra — ' + t('Astrophysicist','Astrofísico');
+    for (const node of localeNodes) {
+      if (node.attr) node.el.setAttribute(node.attr, node[lang]);
+      else node.el.textContent = node[lang];
+    }
+    languageButtons.forEach(btn=>btn.setAttribute('aria-pressed', String(lang === btn.dataset.locale)));
+    filterPapers();
+    labelToggleAll();
+    describeTheme();
+    if (remember) {
+      store('lang',lang);
+      const url = new URL(location.href);
+      url.searchParams.set('lang',lang);
+      try {history.replaceState(history.state,'',url);} catch {}
+      if (current) window.scrollBy({top:current.getBoundingClientRect().top - top,behavior:'instant'});
+    }
+    queueHeader();
+  }
+  languageButtons.forEach(el=>el.addEventListener('click',()=>setLanguage(el.dataset.locale,true)));
+  setLanguage(new URL(location.href).searchParams.get('lang') || stored('lang') || 'en');
+  refreshHeader();
 
-      /* Diagram: each component in the list lights up its part of the drawing. */
-      const diagram = document.querySelector('#binary-diagram');
-      const components = [...document.querySelectorAll('.component[data-part]')];
-      let pinned = null;
-      const show = part => { if (part) diagram.dataset.active = part; else delete diagram.dataset.active; };
-      components.forEach(item => {
-        const summary = item.querySelector('summary');
-        const part = item.dataset.part;
-        summary.addEventListener('mouseenter', () => show(part));
-        summary.addEventListener('mouseleave', () => show(pinned));
-        summary.addEventListener('focus', () => show(part));
-        summary.addEventListener('blur', () => show(pinned));
-        item.addEventListener('toggle', () => {
-          if (item.open) {
-            components.forEach(other => { if (other !== item) other.open = false; });
-            pinned = part;
-          } else if (pinned === part) pinned = null;
-          show(pinned);
-        });
-      });
-      document.querySelector('.glossary').addEventListener('toggle', event => {
-        if (!event.target.open) { pinned = null; show(null); components.forEach(c => { c.open = false; }); }
-      });
+  const copy = $('.copy');
+  const feedback = $('.copy-status');
+  let copyTimeout;
+  copy.addEventListener('click', async () => {
+    clearTimeout(copyTimeout);
+    try {
+      await navigator.clipboard.writeText($('.email').textContent.trim());
+      copy.classList.add('ok');
+      feedback.textContent = t('Copied', 'Copiado');
+    } catch {
+      const selection = getSelection();
+      const range = document.createRange();
+      range.selectNodeContents($('.email'));
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = t('Email selected', 'Correo seleccionado');
+    }
+    copyTimeout = setTimeout(()=>{copy.classList.remove('ok');feedback.textContent='';},2500);
+  });
 
-      /* Current section in the navigation */
-      const sections = [...document.querySelectorAll('main section[id]')].filter(s => nav.querySelector(`a[href="#${s.id}"]`));
-      let framePending = false;
-      function updateNav() {
-        framePending = false;
-        let current = null;
-        sections.forEach(section => { if (section.getBoundingClientRect().top <= 140) current = section.id; });
-        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) current = 'contact';
-        nav.querySelectorAll('a').forEach(link => {
-          if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      }
-      window.addEventListener('scroll', () => { if (!framePending) { framePending = true; requestAnimationFrame(updateNav); } }, {passive: true});
-      updateNav();
+  let printState;
+  addEventListener('beforeprint', () => {
+    if (printing) return;
+    printing = true;
+    printState = all('details').map(el => [el,el.open]);
+    printState.forEach(([el]) => el.open = true);
+    papers.forEach(el => el.hidden = false);
+    highlight(null);
+  });
+  addEventListener('afterprint', () => {
+    if (!printing) return;
+    printState.forEach(([el,open])=>el.open = open);
+    printing = false;
+    filterPapers();
+    restoreSelection();
+  });
+  $('.print-profile').addEventListener('click',()=>window.print());
+})();
 
-      /* Print: open every panel, show every paper, then restore. */
-      let printDetails = [];
-      window.addEventListener('beforeprint', () => {
-        printDetails = [...document.querySelectorAll('details')].map(el => [el, el.open]);
-        printDetails.forEach(([el]) => { el.open = true; });
-      });
-      window.addEventListener('afterprint', () => {
-        printDetails.forEach(([el, open]) => { el.open = open; });
-        filterPapers();
-      });
-      document.querySelector('.print-profile').addEventListener('click', () => window.print());
-    })();
-  </script>
+</script>
 </body>
 </html>
