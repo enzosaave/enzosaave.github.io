@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/disc.svg">
   <link rel="preload" href="fonts/sans-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/sans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/profile6.jpeg" as="image" type="image/jpeg">
+  <link rel="preload" href="profile6.jpeg" as="image" type="image/jpeg">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -123,9 +123,9 @@ h1 {grid-area:name;position:relative;align-self:end;font-size:clamp(5rem,10vw,8.
 .portrait img {position:absolute;width:112%;height:112%;bottom:0;left:-3.7%;object-fit:cover;object-position:46% 100%}
 figcaption {line-height:1.52;color:var(--soft);font-size:.89rem;margin-top:.85rem;letter-spacing:-.008em}
 .portrait figcaption {display:flex;align-items:center;justify-content:center;gap:.45em;font:400 clamp(1.3rem,2.1vw,1.72rem)/1.16 Caveat,var(--sans);color:var(--copy);letter-spacing:0;text-wrap:balance;transform:rotate(-1.5deg)}
-.mate {width:1.42em;flex:none;transform-origin:50% 88%}
 .mate-note {text-align:center;line-height:1.08}
 .mate-note span {display:block}
+.mate-note span:first-child {font-size:max(1rem,.76em);margin-bottom:.15em}
 
 /* The marginal labels follow the reader down longer sections. */
 .section {display:grid;grid-template-columns:14.5% minmax(0,1fr);column-gap:5%;padding-block:var(--section-pad);border-top:1px solid var(--rule)}
@@ -293,7 +293,6 @@ html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {disp
 @keyframes trace-stars {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
 @keyframes glint {0%,100% {transform:scale(1)} 40% {transform:scale(.62)} 68% {transform:scale(1.23)}}
 @keyframes select-year {from {transform:scaleX(0)}}
-@keyframes tilt-mate {30% {transform:rotate(-11deg)} 63% {transform:rotate(6deg)}}
 @keyframes wavelength {to {transform:translateX(40px)}}
 @keyframes enter-profile {from {transform:translateY(.55rem);opacity:.4}}
 @keyframes trace-link {0%,100% {transform:scaleX(1)} 45% {transform:scaleX(.04);transform-origin:right} 46% {transform:scaleX(.04);transform-origin:left}}
@@ -321,7 +320,6 @@ html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {disp
   h1:hover .satellite {animation-iteration-count:infinite}
   .crux:hover .twinkle {animation-iteration-count:2}
   .portrait:hover img {transform:scale(1.025)}
-  .portrait:hover .mate {animation:tilt-mate .72s ease-in-out}
 }
 @media (prefers-reduced-motion:reduce) {
   * {transition:none!important}
@@ -584,15 +582,8 @@ html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {disp
     </div>
   </div>
   <figure class="portrait">
-    <div class="portrait-frame"><img src="assets/profile6.webp" width="1076" height="1420" alt="Enzo A. Saavedra in the mountains, holding a gourd of yerba mate, a traditional South American drink." data-es-alt="Enzo A. Saavedra en la montaña, con un mate en la mano y el termo bajo el brazo." decoding="async" fetchpriority="high"></div>
+    <div class="portrait-frame"><img src="profile6.jpeg" width="1076" height="1420" alt="Enzo A. Saavedra in the mountains, holding a gourd of yerba mate, a traditional South American drink." data-es-alt="Enzo A. Saavedra en la montaña, con un mate en la mano y el termo bajo el brazo." decoding="async" fetchpriority="high"></div>
     <figcaption>
-      <svg class="mate" aria-hidden="true" viewBox="0 0 46 50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 22C13 26 28 26 34 22Q34 25 36 29C41 42 29 47 21 47C11 47 3 39 7 30Q10 25 9 22Z" fill="var(--hot)" stroke="none"/>
-        <path d="M11 22C12 28 4 30 6 37Q8 46 21 46C34 46 40 38 36 30Q32 24 33 21M12 43l-1 4q8 2 19 0l-.5-3"/>
-        <path d="M9 19C9 14 34 14 35 19S9 25 9 19ZM10 24q10 5 23 0M14 19l3-1 3 1 4-1M13 30q-5 5-1 9"/>
-        <path d="M26 20l5-12 8-5M29 19l4-9 7-5"/>
-        <path d="M8 11 4 8M14 9l-2-6" stroke="var(--hot)" stroke-width="2.4"/>
-      </svg>
       <span class="mate-note"><span data-es="Mate en mano.">Yerba mate in hand.</span> <span data-es="Un pedacito de Argentina.">A little piece of Argentina.</span></span>
     </figcaption>
   </figure>
@@ -604,7 +595,7 @@ html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {disp
     <div class="research-copy">
       <h2 id="research-title" data-es="Acreción a bajas luminosidades.">Accretion at low luminosities.</h2>
       <p data-es="Estudio las binarias de rayos X de baja masa en quiescencia para entender cómo se comporta el gas cuando la tasa de acreción es muy baja.">I use observations of low-mass X-ray binaries in quiescence to study accretion at very low rates.</p>
-      <p data-es="Me interesan especialmente las binarias de rayos X de alta masa (HMXB), las fuentes ultraluminosas de rayos X (ULX) y otros transitorios que me despiertan la curiosidad.">I’m particularly interested in high-mass X-ray binaries (HMXBs), ultraluminous X-ray sources (ULXs) and other exciting transient phenomena.</p>
+      <p data-es="Me interesan especialmente las binarias de rayos X de alta masa (HMXB), las fuentes ultraluminosas de rayos X (ULX) y otros fenómenos transitorios que me fascinan.">I’m particularly interested in high-mass X-ray binaries (HMXBs), ultraluminous X-ray sources (ULXs) and other exciting transient phenomena.</p>
       <dl class="bands">
         <div><dt><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M-40 9q10-14 20 0t20 0t20 0t20 0t20 0t20 0"/></svg><span data-es="Infrarrojo">Infrared</span></dt><dd><a class="instrument" href="https://www2.gemini.edu/instrumentation" target="_blank" rel="noopener noreferrer">Gemini</a>, <a class="instrument" href="https://www.eso.org/public/teles-instr/paranal-observatory/vlt/" target="_blank" rel="noopener noreferrer">VLT</a></dd></div>
         <div><dt><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M-40 9q5-14 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/></svg><span data-es="Óptico">Optical</span></dt><dd><a class="instrument" href="https://www.gtc.iac.es/instruments/instrumentation.php" target="_blank" rel="noopener noreferrer">GTC</a>, <a class="instrument" href="https://lco.global/observatory/instruments/" target="_blank" rel="noopener noreferrer">LCO</a>, <a class="instrument" href="https://telescope.livjm.ac.uk/TelInst/Inst/" target="_blank" rel="noopener noreferrer">LT</a>, <a class="instrument" href="https://www.eso.org/public/teles-instr/lasilla/ntt/" target="_blank" rel="noopener noreferrer">NTT</a>, <a class="instrument" href="https://www.not.iac.es/" target="_blank" rel="noopener noreferrer">NOT</a></dd></div>
@@ -849,7 +840,7 @@ html:not(.js) :is(.tools,.print-profile,.copy,.view-all,.pub-tools,.local) {disp
   <div class="section-body">
   <h2 id="observing-title" data-es="Tiempo de observación">Observing time</h2>
   <figure class="observatory">
-    <img src="GTC-Teide.png" alt="Gran Telescopio Canarias on La Palma, with Mount Teide above the clouds in the distance" data-es-alt="Gran Telescopio Canarias en La Palma, con el Teide al fondo sobre el mar de nubes" width="1672" height="941" loading="lazy" decoding="async">
+    <img src="GTC-Teide.png" alt="An illustration of the Gran Telescopio Canarias on La Palma, with Mount Teide above the clouds in the distance" data-es-alt="Ilustración del Gran Telescopio Canarias en La Palma, con el Teide al fondo sobre el mar de nubes" width="1672" height="941" loading="lazy" decoding="async">
     <figcaption data-es="Ilustración del Gran Telescopio Canarias en La Palma, con el Teide (Tenerife) al fondo.">Illustration of the Gran Telescopio Canarias on La Palma, with Tenerife’s Mount Teide in the distance.</figcaption>
   </figure>
   <dl class="observing-summary">
