@@ -36,8 +36,9 @@
   --ink:#0a0d16; --soft:#434b5b; --black:#07090f; --hi:#a5d86b; --hi-dot:#a5d86b; --on-hi:#07090f; --rule:rgb(10 13 22/.2);
   --night:#070a11; --ground:#07090f; --cream:#f6f7f9; --mist:#b4bdc9;
   --pt:clamp(4.5rem,9vw,8rem); --edge:max(clamp(1.25rem,5.5vw,5rem),(100vw - 100rem)/2); /* el contenido no pasa de 100rem: en un monitor muy ancho crecen los márgenes */
+  --w:calc(100vw - 2*var(--edge)); --mw:min(.36*var(--w),(81.4svh - .1242*var(--w) - 1.7vw - 2.1rem)*.8); /* --mw, el ancho de la foto: llena todo lo que queda de alto debajo del nombre, sin pasar de un tercio largo del ancho: en una pantalla común la portada la ocupa entera y, en una ventana alta, termina antes en vez de dejar un hueco */
   --t1:.85rem; --t2:.94rem; /* los dos cuerpos chicos: rótulos, y datos y notas */
-  --display:clamp(2.9rem,6.2vw,5.6rem); --say:clamp(1.25rem,1.75vw,1.65rem); --row:clamp(1.2rem,1.55vw,1.45rem);
+  --display:clamp(2.9rem,6.2vw,5.6rem); --say:clamp(1.25rem,1.75vw,1.65rem); --row:clamp(1.15rem,1.45vw,1.45rem); /* a 1.45vw, cada título de la lista de primer autor entra en un renglón desde 1280 px de ancho */
 }
 :root[data-mode=dark] {
   color-scheme:dark;
@@ -82,11 +83,11 @@ main>section {position:relative;padding-inline:var(--edge)}
 .brand {display:flex;align-items:center;gap:.7rem;font:500 1.3rem/1 var(--serif);letter-spacing:-.02em;word-spacing:.05em;text-decoration:none;margin-right:auto;white-space:nowrap;opacity:0;visibility:hidden}
 .brand>span {position:relative;top:-.135em} /* la serif apoya más abajo que la sans: así comparten renglón con el menú */
 .top nav,.tools,.brand {color:var(--ink);transition:color .25s}
-:is(.top nav a,.tools button,.brand) {transition:color .2s}
+:is(.top nav a,.tools button,.pause,.brand) {transition:color .2s}
 .top nav {display:flex;gap:1.6rem}
 .top nav a {min-height:2.75rem;display:flex;align-items:center}
 .tools {display:flex;align-items:center;margin-right:-.7rem}
-.tools button {min-width:2.75rem;min-height:2.75rem;display:grid;place-items:center} .tools button:focus-visible {outline-offset:-4px}
+:is(.tools button,.pause) {min-width:2.75rem;min-height:2.75rem;display:grid;place-items:center} :is(.tools button,.pause):focus-visible {outline-offset:-4px}
 .lang {display:flex} .lang button {font-size:var(--t2)} .js .lang button[aria-pressed=true] {display:none} /* se ve solo el otro idioma */
 .menu {display:none!important} .menu .cross,.menu[aria-expanded=true] .lines {display:none} .menu[aria-expanded=true] .cross {display:block}
 .sun,[data-mode=dark] .moon {display:none} [data-mode=dark] .sun {display:block}
@@ -104,23 +105,26 @@ main>section {position:relative;padding-inline:var(--edge)}
 
 /* Portada: el nombre a todo el ancho, la foto y, al lado, quién es y dónde encontrarlo */
 /* El nombre va justo de un margen al otro: --k es su ancho en cuerpos de letra. Se mide contra la portada (cqw) y no contra la ventana, que en Windows incluye la barra de desplazamiento */
-.cover {container-type:inline-size;min-height:100svh;display:flex;flex-direction:column;padding-block:clamp(5rem,11svh,7.5rem) clamp(1.6rem,4svh,3rem)}
+.cover {container-type:inline-size;padding-block:clamp(5rem,11svh,7.5rem) clamp(1.6rem,4svh,3rem)}
 .name {--k:6.922;font:500 calc((100vw - 2*var(--edge))/var(--k))/.86 var(--serif);letter-spacing:-.045em;word-spacing:.08em;white-space:nowrap;margin-left:-.064em;color:var(--black)} @supports (width:1cqw) {.name {font-size:calc(100cqw/var(--k))}}
 .name .hi {--hy:83%;--hh:26%;padding:0 .13em .02em .05em;margin-left:-.02em}
 .name br {display:none} /* en pantallas angostas va en dos renglones */
 .js .name .hi {animation:mark 1s .25s cubic-bezier(.45,.05,.2,1) backwards} @keyframes mark {from {background-size:0 var(--hh)}}
 /* La franja verde baja un poco más que la caja del nombre: ese pedazo, .13 del cuerpo de letra, se cuenta aparte */
-.hello {--mw:min(30vw,(100svh - (100vw - 2*var(--edge))/7 - 14rem)*.8);flex:1;display:grid;grid-template-columns:max(var(--mw),13rem) minmax(0,1fr);gap:clamp(2rem,6vw,6.5rem);align-items:end;margin-top:calc(1.7vw + clamp(1.2rem,3svh,2.4rem))}
+.hello {display:grid;grid-template-columns:max(var(--mw),13rem) minmax(0,1fr);gap:clamp(2rem,6vw,6.5rem);margin-top:calc(1.7vw + clamp(1.4rem,3.6svh,2.6rem))}
 .me img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50%} .me figcaption {margin:.7rem -1.5rem 0;text-align:center;text-wrap:balance}
-.about {container-type:inline-size} .lead {font:400 clamp(1.35rem,2.15vw,2.1rem)/1.28 var(--serif);word-spacing:.03em;max-width:28em} @media screen and (min-width:901px) {.lead {font-size:max(1.35rem,min(2.15vw,2.1rem,100cqw/27.2))}} /* que cada frase entre en un renglón, en los dos idiomas */ .lead span {display:block;text-wrap:balance} /* cada frase en su renglón */
-.latest {max-width:calc(24.5*clamp(1.35rem,2.15vw,2.1rem));margin-top:1.6rem;line-height:1.5;font-size:var(--t2)} .latest>span {display:block}
+/* La frase ocupa el lugar que deja la foto: el primer renglón llega al margen derecho, donde termina el nombre, y --n son los renglones que tiene en cada idioma */
+.about {container-type:inline-size;display:flex;flex-direction:column}
+.lead {--n:4;margin-block:auto;font:400 clamp(1.35rem,2.15vw,2.1rem)/1.13 var(--serif);font-size:min(100cqw/11.9,(var(--mw)*1.25 - 4.6rem)/(var(--n)*1.13),5.2rem);letter-spacing:-.02em;word-spacing:.05em} [lang=en] .lead {--n:5}
+.lead span {display:block;text-wrap:balance} /* cada frase empieza en su renglón */
+.latest {margin-top:1.4rem;line-height:1.5;font-size:var(--t2)} .latest>span {display:block}
 .intro {position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem 3rem;margin-top:1.7rem}
 
 h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:balance;margin-left:-.02em} [lang=es] #papers h2 {margin-left:0} /* la T, la P y la B traen un blanco a la izquierda que en este cuerpo se nota; la A, no */
-.say {font:400 var(--say)/1.3 var(--serif);word-spacing:.03em;margin-top:1.1rem;text-wrap:balance}
+.say {font:400 var(--say)/1.3 var(--serif);word-spacing:.03em;margin-top:1.1rem;text-wrap:balance} .say .hi {--hy:82%;--hh:46%;padding-inline:.07em;margin-inline:-.07em} /* lo resaltado de cada título es lo que muestra la lista de abajo */
 
 /* Artículos: año, título con autores y, a la derecha, la revista con sus enlaces */
-#papers {padding-block:var(--pt) 0} /* sin margen abajo: los de coautor y «Tiempos» quedan juntos, como dos cajones */
+#papers {padding-block:clamp(3.4rem,6vw,5.5rem) 0} /* sin margen abajo: los de coautor y «Tiempos» quedan juntos, como dos cajones */
 .papers {margin-top:1.5rem} .fold.co {margin-top:2rem}
 .paper {display:grid;grid-template-columns:5.4rem minmax(0,1fr);padding-block:.8rem}
 .paper .y {font:500 var(--row)/1.28 var(--serif)}
@@ -129,13 +133,13 @@ h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:ba
 .paper h3,.tel>summary b,.cv b {font:500 var(--row)/1.28 var(--serif);word-spacing:.05em;text-wrap:balance}
 .paper h3 a {text-decoration-color:transparent;transition:text-decoration-color .2s} @media (hover:none) {.js .where>:first-child {text-decoration:underline 1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.22em}} /* con el dedo no hay puntero que resalte el título: se subraya la revista, que lleva al mismo lugar */
 .paper,.paper :is(a,summary) {scroll-margin-top:6rem}
-.paper>div {display:grid;grid-template:auto 1fr/minmax(0,1fr) 13.5rem;gap:.1rem clamp(2rem,4vw,4rem)} .paper h3 {grid-column:1} .paper h3,.where {align-self:first baseline}
+.paper>div {display:grid;grid-template:auto 1fr/minmax(0,1fr) auto;gap:.1rem clamp(2rem,3.4vw,3.4rem)} .paper h3 {grid-column:1} .paper h3,.where {align-self:first baseline}
 .meta {display:contents} .meta>* {font-size:var(--t2);color:var(--soft)} .au {grid-column:1}
-.where {grid-column:2;grid-row:1/span 2} @media screen and (min-width:901px) {.where {text-align:right} .where a {margin:0 0 0 1rem!important}} /* el borde derecho es el mismo en los artículos, los telescopios y el menú */ .where>:first-child {display:block} .where a {margin-right:1rem;white-space:nowrap}
+.where {grid-column:2;grid-row:1/span 2} @media screen and (min-width:901px) {.where {text-align:right} .where a {margin:0 0 0 1rem!important} #papers>.papers .where {display:flex;justify-content:flex-end;gap:1.2rem} #papers>.papers .where a {margin:0!important} #papers>.papers .where>:first-child {order:1}} /* el borde derecho es el mismo en los artículos, los telescopios y el menú; en los suyos como primer autor va todo en un renglón */ .where>:first-child {display:block} .where a {margin-right:1rem;white-space:nowrap}
 .papers b {font-weight:600;color:var(--black);padding-inline:.1em;--hy:78%;--hh:52%} .au b:first-child {margin-left:-.1em}
 .meta summary u {text-decoration:underline dotted 1px;text-underline-offset:.22em}
 .meta summary:hover u {text-decoration-style:solid}
-.au p {max-width:42em}
+.au .all {max-width:42em} .au[open] .few,.au:not([open]) .all {display:none} .au[open] .all {display:block;text-wrap:pretty}
 @media screen {#papers>.papers .au,.on-paper,.sum {display:none}} /* en pantalla no van: los autores de sus artículos como primer autor, las materias que dio y los totales, que ya dice el título. En el CV impreso, sí */
 
 /* Todo lo que se despliega: un signo más que pasa a ser menos. Los de coautor abren de una vez, como «Tiempos» */
@@ -153,11 +157,12 @@ h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:ba
 
 /* Telescopios: las horas de observación. Verde, lo que ganó como investigador principal: la clave está en la frase del título */
 #telescopes {padding-block:clamp(2.4rem,4vw,3.6rem) 0;scroll-margin-top:4.6rem}
-.tels {margin-top:1.9rem} #telescopes .say .hi {--hy:82%;--hh:46%;padding-inline:.07em;margin-inline:-.07em}
+.tels {margin-top:1.9rem} 
 .tel>summary {display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr) 9.5rem .85rem;gap:0 1.2rem;align-items:baseline;align-content:center;padding-block:.5rem;min-height:3rem} /* las mismas columnas que el total, para que las barras midan lo mismo */
 .tel>summary::after {justify-self:end;opacity:.35} .tel:is([open],:hover)>summary::after {opacity:1} .tel>summary::after,.tel>summary .bars {align-self:center}
 .tel>summary:hover b {text-decoration:underline 1px;text-underline-offset:.2em}
 .tel .total {text-align:right;font-variant-numeric:tabular-nums}
+@media screen and (min-width:901px) {.bars::after,.tel .total::before {content:"";flex:1;height:1px;background:var(--rule)} .bars::after {margin-left:.5rem} .tel>summary b {position:relative;top:-.1em} .tel .total {align-self:center;display:flex;align-items:center} .tel .total::before {margin:0 .7rem 0 -1.2rem}} /* una línea fina lleva del final de la barra a su número */
 .bars {display:flex;align-items:center;gap:3px;min-width:0}
 .bars i {display:block;height:.7rem;border-radius:1px;flex:0 1 calc(var(--h)/296*(100% - 12px));min-width:4px;border:1px solid var(--soft)}
 .bars i.pi {background:var(--hi);border-color:var(--hi)} /* el mismo verde que la frase que les sirve de clave */
@@ -171,35 +176,36 @@ h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:ba
 .also {margin-top:1.8rem}
 
 /* Trayectoria */
-#background {padding-block:clamp(2.4rem,4vw,3.6rem) 0;scroll-margin-top:4.6rem;display:grid;grid-template-columns:minmax(0,1fr) clamp(19rem,min(33vw,(100svh - 11.5rem)*.8),36rem);gap:0 clamp(2.5rem,7vw,7.5rem);align-items:start}
+#background {padding-block:clamp(2.4rem,4vw,3.6rem) 0;scroll-margin-top:4.6rem;display:grid;grid-template-columns:minmax(0,1fr) min(24.5rem,.38*var(--w));gap:0 clamp(2.5rem,7vw,7.5rem);align-items:start}
 #background .story {max-width:46rem}
 .cv {margin-top:2.4rem} .fold .cv {margin-top:.4rem}
-.cv li {display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:0 1.4rem;align-items:baseline;padding-block:.8rem}
+.cv li {display:grid;grid-template-columns:8.6rem minmax(0,1fr);gap:0 1.4rem;align-items:baseline;padding-block:.8rem}
 .cv li>div {grid-column:2;grid-row:1;font-size:var(--t2);line-height:1.45;text-wrap:balance} @media (max-width:600px) {.cv li>div {text-wrap:pretty}}
 .cv b {display:block;margin-bottom:.15rem}
 .cv li>div>span {color:var(--soft)} .cv .line {display:block}
 .cv .w {grid-column:1;grid-row:1;font-size:var(--t2);font-variant-numeric:tabular-nums;text-wrap:balance}
 @media screen {.story>.cv li:first-child .w>span {background:linear-gradient(var(--hi),var(--hi)) 0 76%/100% 46% no-repeat}} /* resaltado, como en el menú y en Orión: donde está ahora */
+@media screen and (min-width:901px) {.story>.cv b {font-size:var(--say)} .story>.cv li>div,.story>.cv .w {font-size:1.0625rem}} /* un cuerpo más que en las listas; con los 24.5rem de Orión, las dos columnas terminan a la misma altura */
 #background .fold {margin-top:1.4rem} #background .fold+.fold {margin-top:0}
 
 /* Contacto: la página cierra como abre, con lo de Enzo resaltado. Al pasar por el correo, el verde sube */
 #contact {padding-block:clamp(2.5rem,4vw,4rem) 1.5rem} #contact .intro {margin-top:clamp(1.9rem,2.8vw,2.8rem)} .tail {display:flex;align-items:center;gap:.6rem;color:var(--soft)} .theme {width:2.75rem;height:2.75rem;margin:-.5rem -.75rem -.5rem 0;display:grid;place-items:center} /* la cola de la @ baja más que la franja */
 .email {container-type:inline-size;font:500 calc((100vw - 2*var(--edge))/6.461)/1 var(--serif);color:var(--black)} .email a {letter-spacing:-.045em;white-space:nowrap;margin-left:-.078em;text-decoration:none} @supports (width:1cqw) {.email a {font-size:calc(100cqw/6.461)}} /* la franja llega hasta donde llega la del nombre */
 .email .hi {--hy:83%;--hh:26%;padding:0 .13em .02em .05em;transition:background-size .35s cubic-bezier(.3,.7,.3,1)} .email a:is(:hover,:focus-visible) .hi {--hh:52%}
-.credits {margin-top:1.2rem;scroll-margin-bottom:1.5rem;max-width:44em} .js .credits:not(.open) {display:none}
+.credits {margin:1.2rem 0 0 auto;scroll-margin-bottom:1.5rem;max-width:44em} .js .credits:not(.open) {display:none}
 
 @media screen and (max-width:1180px) {
   .top nav {gap:1.15rem}
-  .paper {grid-template-columns:4rem minmax(0,1fr)} .paper>div {grid-template-columns:minmax(0,1fr) 13rem;column-gap:2rem}
+  .paper {grid-template-columns:4rem minmax(0,1fr)}
 }
 @media screen and (min-width:901px) and (max-width:1000px) {.top {gap:1rem} .top nav {gap:.8rem;font-size:var(--t2)}}
 @media screen and (max-width:900px) {
   .top {height:3.6rem;gap:.5rem} .brand {font-size:1.15rem} .tools {margin-right:-.55rem} .tools button {min-width:2.2rem} .menu {display:grid!important} .tools:not(:has(.menu[aria-expanded=true]))>.lang {display:none} /* en el teléfono, el idioma aparece con el menú */
   .top nav {display:none;position:absolute;top:3.5rem;right:var(--edge);flex-direction:column;gap:0;padding:.5rem 1.5rem;border-radius:1.4rem;background:var(--paper);box-shadow:0 0 0 1px var(--rule),0 .6rem 2rem color-mix(in srgb,var(--night) 30%,transparent)} .top nav.open {display:flex}
   @media (max-width:389px) {.top {gap:.3rem} .brand {font-size:1rem;gap:.4rem}}
-  .cover {min-height:0;padding-block:4.6rem 1rem}
+  .cover {padding-block:4.6rem 1rem}
   .name {--k:3.631;line-height:.88} .name br {display:inline} .name .hi {--hy:86%}
-  .hello {display:flex;flex-direction:column;align-items:stretch;gap:1.5rem;margin-top:1.9rem} .me {width:min(60vw,17rem);align-self:center} .lead {font-size:1.32rem}
+  .hello {display:flex;flex-direction:column;align-items:stretch;gap:1.5rem;margin-top:1.9rem} .me {width:min(60vw,17rem);align-self:center} .lead {font-size:min(100cqw/11.9,2.6rem)}
   :is(.paper h3,.cv b) {text-wrap:pretty;word-spacing:.03em}
   :root {--pt:4.4rem}
   /* con el dedo, los enlaces chicos responden en una zona más alta que su letra */
@@ -213,7 +219,7 @@ h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:ba
 /* Pantallas muy bajas, como un teléfono acostado */
 /* Tableta: la foto al lado del texto, como en la pantalla grande */
 @media screen and (min-width:600px) and (max-width:900px) {
-  .hello {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:2.4rem;margin-top:calc(3.2vw + 1.7rem)} .me {width:auto} .lead {font-size:1.5rem}
+  .hello {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:2.4rem;margin-top:calc(3.2vw + 1.7rem)} .me {width:auto}
 }
 /* teléfonos muy angostos: el botón del menú quedaba fuera de la pantalla */
 @media screen and (max-width:359px) {
@@ -225,9 +231,9 @@ h2 {font:500 var(--display)/.95 var(--serif);letter-spacing:-.035em;text-wrap:ba
 /* Teléfono acostado: el nombre en un renglón y la foto al lado del texto */
 @media screen and (max-height:560px) and (min-width:560px) {
   .cover {padding-block:4rem 1.4rem} .name {--k:6.922;line-height:.86} .name br {display:none}
-  .hello {display:grid;grid-template-columns:12rem minmax(0,1fr);align-items:center;gap:2rem} .me {width:auto} .lead {font-size:1.15rem}
+  .hello {display:grid;grid-template-columns:12rem minmax(0,1fr);align-items:center;gap:2rem} .me {width:auto} .lead {font-size:min(100cqw/11.9,1.9rem)}
 }
-html:not(.js) :is(.tools,.print,.tail) {display:none} html:not(.js) .brand {opacity:1;visibility:visible}
+html:not(.js) :is(.tools,.pause,.print,.tail) {display:none} html:not(.js) .brand {opacity:1;visibility:visible}
 html:not(.js) .top {position:static;height:auto;min-height:4.4rem;flex-wrap:wrap} html:not(.js) .top nav {display:flex;flex-flow:row wrap;position:static;padding:0;background:none;box-shadow:none;gap:0 1.2rem}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto} *,*::before,*::after,::details-content {animation:none!important;transition:none!important}}
 
@@ -264,15 +270,17 @@ html:not(.js) .top {position:static;height:auto;min-height:4.4rem;flex-wrap:wrap
 .clock-name {margin-top:1.3rem;font:500 1.35rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--black)}
 .clock-why {margin-top:.35rem;text-wrap:pretty;} .clock-ref {margin-top:.3rem}
 html:not(.js) .beats {display:none}
+/* En una computadora portátil, el eje se queda con más ancho, para que los números no se pisen */
+@media screen and (min-width:1271px) and (max-width:1535px) {.tray {grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);column-gap:2.6rem} .clocks {--who:8.5rem}}
 /* Más angosto: sin eje, cada fuente con sus valores en fila */
-@media screen and (max-width:1430px) {
+@media screen and (max-width:1270px) {
   .tray {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)} .ticks {display:none} .clocks {margin-top:1.9rem;--who:9.7rem} .clocks li {padding-block:.12rem} .clocks .row {height:auto;display:flex;flex-wrap:wrap;gap:0 1.3rem}
   .beat-at {position:relative;left:auto;top:auto;transform:none;padding-left:1.1rem;min-height:2.75rem} .beat-at::before {left:0;top:.72rem;margin:0}
 }
 @media screen and (max-width:900px) {
   .tray {display:block} .beats {display:none} .clocks .clock-now {grid-column:1/-1;padding-block:.4rem .9rem} .trace {height:12.5rem} .clock-name {display:none} .clock-why {min-height:0;margin-top:.7rem}
 }
-@media screen and (max-width:599px) {.clocks li {grid-template-columns:minmax(0,1fr);padding-block:.65rem .5rem} .clocks .row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}}
+@media screen and (max-width:599px) {.tray {padding-top:0} .clocks {margin-top:.3rem} .clocks li {grid-template-columns:minmax(0,1fr);padding-block:.65rem .5rem} .clocks .row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}}
 /* Orión desde La Plata y desde Tenerife: un óvalo de cielo que va del horizonte al cenit */
 .orion {position:sticky;top:5.4rem;--w:min(100%,(100svh - 11.5rem)*.8)}
 .o-oval {position:relative;width:var(--w);margin-inline:auto;aspect-ratio:4/5;border-radius:50%;overflow:hidden;background:linear-gradient(#060a13,#0b1423 52%,#1b2a43 91%);contain:paint} /* casi negro, con azul hacia el horizonte */
@@ -301,7 +309,7 @@ html:not(.js) .orion {display:none}
 }
 /* A0620–00 a escala, plegada entre los artículos. Lo único verde es lo que midieron: el flujo interno caliente */
 .binary {position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.2rem clamp(2.5rem,6vw,6rem);padding-block:.8rem 1.6rem}
-.b-what {position:absolute;z-index:1;left:0;top:.9rem;width:min(27rem,36%);text-wrap:pretty} .b-what .hi {--hy:80%;--hh:46%;padding-inline:.1em;margin-inline:-.1em}
+.b-what {position:absolute;z-index:1;left:0;top:.9rem;width:min(31rem,39%);font:400 var(--say)/1.34 var(--serif);word-spacing:.03em;text-wrap:balance} .b-what .hi {white-space:nowrap;--hy:80%;--hh:46%;padding-inline:.1em;margin-inline:-.1em}
 .b-fig {grid-column:1/-1;position:relative;width:min(100%,(100svh - 15rem)*1.931);margin-left:auto}
 .b-fig svg {width:100%;height:auto;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .b-fig svg :is(path,ellipse,circle) {vector-effect:non-scaling-stroke}
@@ -310,7 +318,7 @@ html:not(.js) .orion {display:none}
 .b-gas0 {stroke-width:6.4} .b-gas {stroke:var(--paper);stroke-width:3.4}
 .b-edge {stroke-width:3} .b-face {fill:var(--hi);stroke:none} .b-tilt .t {stroke:var(--on-hi);opacity:.5}
 .b-hole {fill:#07090f;stroke:var(--ink)}
-.b-fig text {font:400 14px var(--sans);fill:var(--soft);stroke:none} @media screen and (max-width:1180px) {.b-fig text {font-size:17px}}
+.b-fig text {font:400 14px var(--sans);fill:var(--soft);stroke:none} @media screen and (max-width:1180px) {.b-fig text {font-size:17px}} @media screen and (min-width:901px) and (max-width:1180px) {.b-fig button[data-part=hot] {left:auto;right:0;--y:17.5!important;transform:translateY(-50%)} .b-fig button[data-part=stream] {--ax:-72!important}}
 .b-fig button {position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(calc(var(--ax)*1%),-50%);font-size:var(--t2);line-height:1.5;white-space:nowrap;background:linear-gradient(var(--hi),var(--hi)) 0 72%/0 46% no-repeat;transition:background-size .3s cubic-bezier(.3,.7,.3,1);text-decoration:underline 1px color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.22em}
 .b-fig button::after {content:"";position:absolute;inset:-.5rem} .b-fig button:hover {text-decoration-color:currentColor}
 .b-fig button[aria-pressed=true] {background-size:100% 46%;color:var(--on-hi);text-decoration-color:transparent}
@@ -344,15 +352,15 @@ html:not(.js) .b-curve,html:not(.js) .b-day {display:none}
   :root,:root[data-mode] {--paper:#fff;--ink:#000;--black:#000;--soft:#444;--rule:#bbb;color-scheme:light}
   @page {size:A4;margin:16mm 17mm}
   html {font-size:9.2pt;background:#fff} body {color:#000;line-height:1.36}
-  .noprint,.tools,.top,canvas,.print,.au>summary,.fold>summary::after,.tel>summary::after,.note:not(.also),.skip,.bars {display:none!important}
+  .noprint,.tools,.top,canvas,.print,.au .few,.fold>summary::after,.tel>summary::after,.note:not(.also),.skip,.bars {display:none!important}
   details::details-content {height:auto!important;content-visibility:visible!important}
   main>section,#papers,#telescopes,#background,#contact,.cover {display:block;min-height:0;padding:6mm 0 0!important;margin:0!important} .cover {padding-top:0!important} .papers+.say {margin-top:4mm!important}
   h2,.say {break-after:avoid}
   .name {font-size:2.6rem} .hi,.papers b {background:none!important;padding:0!important;margin:0!important} h2 {font-size:1.35rem;letter-spacing:-.01em}
   .hello {display:block;margin-top:2mm} .lead {font-size:1.15rem;max-width:none} .lead span {display:inline} .about {max-width:none} :is(.paper h3,.cv b) {text-wrap:pretty} .say {margin:.3rem 0 0;font-size:1.05rem}
   .papers,.cv {margin-top:2mm!important} #background .story {max-width:none}
-  .paper {grid-template-columns:3.4rem minmax(0,1fr);padding-block:.32rem;break-inside:avoid} .paper .rep {visibility:visible} .paper .y,.paper h3,.tel>summary b,.cv b {font-size:1.02rem} .paper h3 a {background:none!important}
-  .au,.au p {display:inline} .cv li,.tel {break-inside:avoid;padding-block:.2rem} .cv li>div,.cv .w {line-height:1.36}
+  .paper {grid-template-columns:3.4rem minmax(0,1fr);padding-block:.32rem;break-inside:avoid} .paper>div {grid-template-columns:minmax(0,1fr) 11rem;column-gap:1.6rem} .where {text-align:right} .where a {margin:0 0 0 1rem} .paper .rep {visibility:visible} .paper .y,.paper h3,.tel>summary b,.cv b {font-size:1.02rem} .paper h3 a {background:none!important}
+  .au,.au summary,.au .all {display:inline!important} .cv li,.tel {break-inside:avoid;padding-block:.2rem} .cv li>div,.cv .w {line-height:1.36}
   .fold {margin-top:2mm!important;padding:0!important} .fold.co {margin-top:4mm!important} .fold>summary {font-size:1.05rem;padding-block:.3rem;break-after:avoid} .tels {margin-top:2mm}
   .tel>summary {min-height:0;padding-block:.15rem;grid-template-columns:1fr auto} .tel ul {padding:0 0 .25rem 1rem;color:#444} .tel li {padding-block:.08rem} .tel .pi {color:#000}
   .sum {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 1.2rem;align-items:baseline;padding-block:.6rem 0;break-inside:avoid} .sum-name,.sum-h {font:500 1.02rem/1.2 var(--serif)}
@@ -371,10 +379,11 @@ html:not(.js) .b-curve,html:not(.js) .b-day {display:none}
 <a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
 <header class="top noprint">
   <a class="brand" href="#top"><span>Enzo A. Saavedra</span></a>
+  <button type="button" class="pause" aria-label="Pause the motion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button>
   <nav id="nav" aria-label="Main navigation" data-es-label="Navegación principal">
     <a href="#papers" data-es="Artículos">Papers</a><a href="#telescopes" data-es="Telescopios">Telescopes</a><a href="#background" data-es="Trayectoria">Background</a><a href="#contact" data-es="Contacto">Contact</a>
   </nav>
-  <div class="tools"><button type="button" class="pause" aria-label="Pause the motion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l12-7.5z"/><path class="stop" d="M8 5v14M16 5v14"/></svg></button><div class="lang" role="group" aria-label="Language" data-es-label="Idioma"><button type="button" lang="en" aria-label="EN, English" data-locale="en" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="ES, Español" data-locale="es" aria-pressed="false">ES</button></div><button type="button" class="menu" aria-label="Menu" data-es-label="Menú" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M4 9h16M4 15.500h16"/><path class="cross" d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button></div>
+  <div class="tools"><div class="lang" role="group" aria-label="Language" data-es-label="Idioma"><button type="button" lang="en" aria-label="EN, English" data-locale="en" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="ES, Español" data-locale="es" aria-pressed="false">ES</button></div><button type="button" class="menu" aria-label="Menu" data-es-label="Menú" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="lines" d="M4 9h16M4 15.500h16"/><path class="cross" d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -389,60 +398,60 @@ html:not(.js) .b-curve,html:not(.js) .b-day {display:none}
 
 <section id="papers" aria-labelledby="papers-title">
   <h2 id="papers-title" data-es="Artículos">Papers</h2>
-  <p class="say" data-es="16 artículos, 7 como primer autor.">16 papers, 7 as first author.</p>
+  <p class="say"><span data-es="16 artículos,">16 papers,</span> <span class="hi" data-es="7 como primer autor">7 as first author</span>.</p>
   <!-- Para sumar un artículo: copiar un bloque <li class="paper">…</li>, pegarlo primero en su lista (primer autor o coautor) y cambiar año, título, autores y revista.
        Con data-date="año-mes" en el <li>, el más reciente pasa a «Lo último» en la portada. Los totales se actualizan solos. -->
   <ol class="papers">
         <li class="paper" id="p-a0620" data-src="a0620"><span class="y">2026</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260716397S/abstract" target="_blank" rel="noopener">Superorbital variability in the quiescent black hole <span class="nb">X-ray</span> transient <span class="nb">A0620–00</span></a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, R. Alonso, <span class="nb">T. Muñoz-Darias</span>, J. Casares, M. A. P. Torres, M. Armas Padilla, J. F. Steiner, D. M. Russell, G. J. Escobar, F. García, F. Lewis, D. Mata Sánchez, <span class="nb">P. Rodríguez-Gil</span></p></details><p class="where"><span>A&amp;A 713, A182</span><a href="https://docs.google.com/presentation/d/1aZE5b6IUlIgGxcx32-3k-L3OJRDegj6Dyan092gYJF0/edit?usp=sharing" target="_blank" rel="noopener" data-es="Póster">Poster</a><a href="https://www.iac.es/en/outreach/news/superorbital-variability-quiescent-black-hole-x-ray-transient-a0620-00" target="_blank" rel="noopener" data-es="Noticia del IAC">IAC news</a></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, R. Alonso, <span class="nb">T. Muñoz-Darias</span>, J. Casares, M. A. P. Torres, M. Armas Padilla, J. F. Steiner, D. M. Russell, G. J. Escobar, F. García, F. Lewis, D. Mata Sánchez, <span class="nb">P. Rodríguez-Gil</span></span></summary></details><p class="where"><span>A&amp;A 713, A182</span><a href="https://docs.google.com/presentation/d/1aZE5b6IUlIgGxcx32-3k-L3OJRDegj6Dyan092gYJF0/edit?usp=sharing" target="_blank" rel="noopener" data-es="Póster">Poster</a><a href="https://www.iac.es/en/outreach/news/superorbital-variability-quiescent-black-hole-x-ray-transient-a0620-00" target="_blank" rel="noopener" data-es="Noticia del IAC">IAC news</a></p></div></div></li>
         <li class="paper" id="p-slx1744" data-src="slx1744"><span class="y rep">2026</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260611133S/abstract" target="_blank" rel="noopener">Resolving <span class="nb">SLX 1744–299</span> and <span class="nb">SLX 1744–300</span> in the hard <span class="nb">X-ray</span> band: implications for their ultracompact nature</a></h3>
           <div class="meta"><span class="au"><b>E. A. Saavedra</b>, M. Armas Padilla, <span class="nb">T. Muñoz-Darias</span></span><p class="where"><span>A&amp;A 711, A214</span></p></div></div></li>
         <li class="paper" id="p-j1807" data-src="j1807"><span class="y">2025</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.103S/abstract" target="_blank" rel="noopener">The orbital period and inclination of the neutron star <span class="nb">X-ray</span> transient <span class="nb">MAXI J1807+132</span></a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, <span class="nb">T. Muñoz-Darias</span>, M. A. P. Torres, <span class="nb">I. V. Yanes-Rizo</span>, M. Armas Padilla, <span class="nb">A. Álvarez-Hernández</span>, J. Casares, D. Mata Sánchez, S. K. Rout, S. Navarro</p></details><p class="where"><span>A&amp;A 702, A103</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, <span class="nb">T. Muñoz-Darias</span>, M. A. P. Torres, <span class="nb">I. V. Yanes-Rizo</span>, M. Armas Padilla, <span class="nb">A. Álvarez-Hernández</span>, J. Casares, D. Mata Sánchez, S. K. Rout, S. Navarro</span></summary></details><p class="where"><span>A&amp;A 702, A103</span></p></div></div></li>
         <li class="paper" id="p-j1405" data-src="j1405"><span class="y">2023</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2023A%26A...680A..88S/abstract" target="_blank" rel="noopener">NuSTAR and <span class="nb">XMM-Newton</span> observations of the binary <span class="nb">4FGL J1405.1–6119</span></a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, F. A. Fogantini, G. Escobar, G. E. Romero, J. A. Combi, E. Marcel</p></details><p class="where"><span>A&amp;A 680, A88</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, F. A. Fogantini, G. Escobar, G. E. Romero, J. A. Combi, E. Marcel</span></summary></details><p class="where"><span>A&amp;A 680, A88</span></p></div></div></li>
         <li class="paper" id="p-lsi61303" data-src="lsi61303"><span class="y rep">2023</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.1848S/abstract" target="_blank" rel="noopener">Achromatic rapid flares in hard <span class="nb">X-ray</span>s in the γ-ray binary <span class="nb">LS I +61 303</span></a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, G. E. Romero, <span class="nb">V. Bosch-Ramon</span>, E. Kefala</p></details><p class="where"><span>MNRAS 525, 1848</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, G. E. Romero, <span class="nb">V. Bosch-Ramon</span>, E. Kefala</span></summary></details><p class="where"><span>MNRAS 525, 1848</span></p></div></div></li>
         <li class="paper" id="p-gx13" data-src="gx13"><span class="y rep">2023</span>
-          <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract" target="_blank" rel="noopener">Relativistic <span class="nb">X-ray</span> reflection and photoionized absorption in the neutron star low-mass <span class="nb">X-ray</span> binary <span class="nb">GX 13+1</span></a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, F. García, F. A. Fogantini, M. Méndez, J. A. Combi, J. Martí, P. Luque Escamilla</p></details><p class="where"><span>MNRAS 522, 3367</span></p></div></div></li>
+          <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3367S/abstract" target="_blank" rel="noopener">Relativistic <span class="nb">X-ray</span> reflection and photoionized absorption in the neutron star <span class="nb">low-mass</span> <span class="nb">X-ray</span> binary <span class="nb">GX 13+1</span></a></h3>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, F. García, F. A. Fogantini, M. Méndez, J. A. Combi, J. Martí, P. Luque Escamilla</span></summary></details><p class="where"><span>MNRAS 522, 3367</span></p></div></div></li>
         <li class="paper" id="p-oao1657" data-src="oao1657"><span class="y">2022</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...659A..48S/abstract" target="_blank" rel="noopener">A NuSTAR observation of the eclipsing binary system <span class="nb">OAO 1657–415</span>: The revival of the cyclotron line</a></h3>
-          <div class="meta"><details class="au"><summary><b>E. A. Saavedra</b> <u>et al.</u></summary><p><b>E. A. Saavedra</b>, F. A. Fogantini, J. A. Combi, F. García, S. Chaty</p></details><p class="where"><span>A&amp;A 659, A48</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><b>E. A. Saavedra</b>, F. A. Fogantini, J. A. Combi, F. García, S. Chaty</span></summary></details><p class="where"><span>A&amp;A 659, A48</span></p></div></div></li>
     </ol>
 <details class="fold co"><summary><u data-es="Otros 9 como coautor">9 more as co-author</u></summary><ol class="papers">
         <li class="paper" id="p-j0637" data-date="2026-10" data-src="j0637"><span class="y">2026</span>
           <div><h3 lang="en"><a href="https://www.nature.com/articles/s41550-026-03005-2" target="_blank" rel="noopener">A self-shadowing black hole accretion disk at <span class="nb">sub-Eddington</span> luminosities</a></h3>
-          <div class="meta"><details class="au"><summary>M. Armas Padilla, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p>M. Armas Padilla, <span class="nb">T. Muñoz-Darias</span>, <span class="nb">J. Sánchez-Sierras</span>, M. Shidatsu, D. Mata Sánchez, V. A. Cúneo, <b>E. A. Saavedra</b>, A. Ambrifi, M. C. Baglio, J. Casares, <span class="nb">J. M. Corral-Santana</span>, R. P. Fender, <span class="nb">J. A. Fernández-Ontiveros</span>, G. Ponti, D. M. Russell, M. A. P. Torres, Y. Ueda, F. M. Vincentelli, <span class="nb">I. Yanes-Rizo</span></p></details><p class="where"><span><span data-es="Nature Astronomy, 22 de octubre de 2026">Nature Astronomy, 22 October 2026</span></span><a href="https://www.iac.es/en/outreach/news/shadow-cast-black-holes-disc-reveals-how-it-devours-matter" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few">M. Armas Padilla, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all">M. Armas Padilla, <span class="nb">T. Muñoz-Darias</span>, <span class="nb">J. Sánchez-Sierras</span>, M. Shidatsu, D. Mata Sánchez, V. A. Cúneo, <b>E. A. Saavedra</b>, A. Ambrifi, M. C. Baglio, J. Casares, <span class="nb">J. M. Corral-Santana</span>, R. P. Fender, <span class="nb">J. A. Fernández-Ontiveros</span>, G. Ponti, D. M. Russell, M. A. P. Torres, Y. Ueda, F. M. Vincentelli, <span class="nb">I. Yanes-Rizo</span></span></summary></details><p class="where"><span><span data-es="Nature Astronomy, 22 de octubre de 2026">Nature Astronomy, 22 October 2026</span></span><a href="https://www.iac.es/en/outreach/news/shadow-cast-black-holes-disc-reveals-how-it-devours-matter" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
         <li class="paper" id="p-microblazar" data-src="microblazar"><span class="y rep">2026</span>
           <div><h3 lang="en"><a href="https://doi.org/10.1051/0004-6361/202661105" target="_blank" rel="noopener">A Galactic microblazar as a potential accelerator of <span class="nb">ultra-high-energy</span> particles</a></h3>
-          <div class="meta"><details class="au"><summary>J. Martí, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p>J. Martí, <span class="nb">P. L. Luque-Escamilla</span>, B. Marcote, L. Abaroa, <span class="nb">A. Aguasca-Cabot</span>, J. A. Combi, G. E. Romero, J. M. Paredes, F. García, F. Fogantini, <b>E. A. Saavedra</b>, D. del Ser, J. van den Eijnden</p></details><p class="where"><span>A&amp;A 714, A171</span><a href="https://phys.org/news/2026-09-milky-microblazar-fastest-particles-galaxy.html" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few">J. Martí, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all">J. Martí, <span class="nb">P. L. Luque-Escamilla</span>, B. Marcote, L. Abaroa, <span class="nb">A. Aguasca-Cabot</span>, J. A. Combi, G. E. Romero, J. M. Paredes, F. García, F. Fogantini, <b>E. A. Saavedra</b>, D. del Ser, J. van den Eijnden</span></summary></details><p class="where"><span>A&amp;A 714, A171</span><a href="https://phys.org/news/2026-09-milky-microblazar-fastest-particles-galaxy.html" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
         <li class="paper" id="p-iacob" data-src="iacob"><span class="y rep">2026</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260805421M/abstract" target="_blank" rel="noopener">The IACOB project. XVIII. Prevalence of <span class="nb">short-period</span> binaries among Galactic <span class="nb">He-rich O stars</span></a></h3>
-          <div class="meta"><details class="au"><summary><span class="nb">C. Martínez-Sebastián</span>, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p><span class="nb">C. Martínez-Sebastián</span>, R. Gamen, O. G. Benvenuto, <b>E. A. Saavedra</b>, <span class="nb">M. Carretero-Castrillo</span>, M. Contreras, G. Holgado, J. Maíz Apellániz, <span class="nb">S. Simón-Díaz</span></p></details><p class="where"><span><span data-es="A&amp;A 713, L11, carta">A&amp;A 713, L11, Letter</span></span><a href="https://www.iac.es/en/outreach/news/research-led-iac-reveals-massive-stars-inherit-their-composition-hidden-companions" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><span class="nb">C. Martínez-Sebastián</span>, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><span class="nb">C. Martínez-Sebastián</span>, R. Gamen, O. G. Benvenuto, <b>E. A. Saavedra</b>, <span class="nb">M. Carretero-Castrillo</span>, M. Contreras, G. Holgado, J. Maíz Apellániz, <span class="nb">S. Simón-Díaz</span></span></summary></details><p class="where"><span><span data-es="A&amp;A 713, L11, carta">A&amp;A 713, L11, Letter</span></span><a href="https://www.iac.es/en/outreach/news/research-led-iac-reveals-massive-stars-inherit-their-composition-hidden-companions" target="_blank" rel="noopener" data-es="Nota de prensa">Press release</a></p></div></div></li>
         <li class="paper" id="p-ngc4656" data-src="ngc4656"><span class="y rep">2026</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260310331C/abstract" target="_blank" rel="noopener">A candidate proton cyclotron feature in the ultraluminous <span class="nb">X-ray</span> source <span class="nb">NGC 4656 ULX-1</span></a></h3>
-          <div class="meta"><details class="au"><summary><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b> <u>et al.</u></summary><p><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi, M. Bachetti, M. Imbrogno, L. Sidoli, A. Marino</p></details><p class="where"><span><span data-es="A&amp;A 707, L20, carta">A&amp;A 707, L20, Letter</span></span><a href="https://www.aanda.org/2026-highlights/3170" target="_blank" rel="noopener" data-es="Destacado en A&amp;A">A&amp;A highlight</a></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi, M. Bachetti, M. Imbrogno, L. Sidoli, A. Marino</span></summary></details><p class="where"><span><span data-es="A&amp;A 707, L20, carta">A&amp;A 707, L20, Letter</span></span><a href="https://www.aanda.org/2026-highlights/3170" target="_blank" rel="noopener" data-es="Destacado en A&amp;A">A&amp;A highlight</a></p></div></div></li>
         <li class="paper" id="p-4u1700" data-src="4u1700"><span class="y rep">2026</span>
-          <div><h3 lang="en"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194" target="_blank" rel="noopener">Constraints on cyclotron features and accretion regime in the high-mass <span class="nb">X-ray</span> binary <span class="nb">4U 1700–37</span> from NuSTAR</a></h3>
-          <div class="meta"><details class="au"><summary>L. West Ocampo, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p>L. West Ocampo, F. A. Fogantini, <b>E. A. Saavedra</b>, J. A. Combi, F. García, P. L. Luque Escamilla, J. Martí, S. Chaty, J. F. Albacete Colombo</p></details><p class="where"><span>JHEAp 52, 100567</span></p></div></div></li>
+          <div><h3 lang="en"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2214404826000194" target="_blank" rel="noopener">Constraints on cyclotron features and accretion regime in the <span class="nb">high-mass</span> <span class="nb">X-ray</span> binary <span class="nb">4U 1700–37</span> from NuSTAR</a></h3>
+          <div class="meta"><details class="au"><summary><span class="few">L. West Ocampo, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all">L. West Ocampo, F. A. Fogantini, <b>E. A. Saavedra</b>, J. A. Combi, F. García, P. L. Luque Escamilla, J. Martí, S. Chaty, J. F. Albacete Colombo</span></summary></details><p class="where"><span>JHEAp 52, 100567</span></p></div></div></li>
         <li class="paper" id="p-ngc5055" data-src="ngc5055"><span class="y rep">2026</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv251113686C/abstract" target="_blank" rel="noopener">The hard ultraluminous state of <span class="nb">NGC 5055 ULX X-1</span></a></h3>
-          <div class="meta"><details class="au"><summary><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b> <u>et al.</u></summary><p><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi</p></details><p class="where"><span>A&amp;A 705, A136</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><span class="nb">N. Cruz-Sanchez</span>, <b>E. A. Saavedra</b>, F. A. Fogantini, F. García, J. A. Combi</span></summary></details><p class="where"><span>A&amp;A 705, A136</span></p></div></div></li>
         <li class="paper" id="p-gx340" data-src="gx340"><span class="y">2025</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250320050L/abstract" target="_blank" rel="noopener"><span class="nb">GX 340+0</span>: In and Out of Focus</a></h3>
-          <div class="meta"><details class="au"><summary>S. Li, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p>S. Li, R. M. Ludlam, D. J. K. Buisson, M. Sudha, S. Rossland, G. Mastroserio, M. C. Brumback, J. A. García, B. W. Grefenstette, F. La Monaca, <b>E. A. Saavedra</b>, A. Di Marco</p></details><p class="where"><span>ApJ 994, 169</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few">S. Li, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all">S. Li, R. M. Ludlam, D. J. K. Buisson, M. Sudha, S. Rossland, G. Mastroserio, M. C. Brumback, J. A. García, B. W. Grefenstette, F. La Monaca, <b>E. A. Saavedra</b>, A. Di Marco</span></summary></details><p class="where"><span>ApJ 994, 169</span></p></div></div></li>
         <li class="paper" id="p-eso501" data-src="eso501"><span class="y rep">2025</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.122C/abstract" target="_blank" rel="noopener">A broadband <span class="nb">X-ray</span> view of the ultraluminous sources in the galaxies <span class="nb">ESO 501-023</span> and <span class="nb">IC 5052</span></a></h3>
-          <div class="meta"><details class="au"><summary><span class="nb">N. Cruz-Sanchez</span>, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p><span class="nb">N. Cruz-Sanchez</span>, F. A. Fogantini, <b>E. A. Saavedra</b>, L. Abaroa, F. García, J. A. Combi, G. E. Romero</p></details><p class="where"><span>A&amp;A 693, A122</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few"><span class="nb">N. Cruz-Sanchez</span>, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all"><span class="nb">N. Cruz-Sanchez</span>, F. A. Fogantini, <b>E. A. Saavedra</b>, L. Abaroa, F. García, J. A. Combi, G. E. Romero</span></summary></details><p class="where"><span>A&amp;A 693, A122</span></p></div></div></li>
         <li class="paper" id="p-ngc4190" data-src="ngc4190"><span class="y">2024</span>
           <div><h3 lang="en"><a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...686A.121C/abstract" target="_blank" rel="noopener">Simultaneous NICER and NuSTAR observations of the ultraluminous source <span class="nb">NGC 4190 ULX-1</span></a></h3>
-          <div class="meta"><details class="au"><summary>J. A. Combi, …, <b>E. A. Saavedra</b> <u>et al.</u></summary><p>J. A. Combi, F. A. Fogantini, <b>E. A. Saavedra</b>, G. E. Romero, L. Abaroa, F. García, P. Luque Escamilla, J. Martí, <span class="nb">N. Cruz-Sanchez</span></p></details><p class="where"><span>A&amp;A 686, A121</span></p></div></div></li>
+          <div class="meta"><details class="au"><summary><span class="few">J. A. Combi, …, <b>E. A. Saavedra</b> <u>et al.</u></span><span class="all">J. A. Combi, F. A. Fogantini, <b>E. A. Saavedra</b>, G. E. Romero, L. Abaroa, F. García, P. Luque Escamilla, J. Martí, <span class="nb">N. Cruz-Sanchez</span></span></summary></details><p class="where"><span>A&amp;A 686, A121</span></p></div></div></li>
       </ol></details>
 <details class="fold whole noprint" id="a0620"><summary><u data-es="El ciclo de A0620–00">The A0620–00 cycle</u></summary>
   <div class="binary">
@@ -475,7 +484,7 @@ html:not(.js) .b-curve,html:not(.js) .b-day {display:none}
       <p data-part="stream" data-es="Tras cruzar L1, el gas sigue una trayectoria casi balística y se curva hacia el borde del disco.">After crossing L1, the gas follows a nearly ballistic trajectory and curves towards the edge of the disc.</p>
       <p data-part="impact" data-es="La corriente choca con el borde del disco: las ondas de choque calientan el gas y pueden engrosarlo.">The stream hits the edge of the disc: the shocks heat the gas and can thicken the rim.</p>
       <p data-part="disc" data-es="Ópticamente grueso y geométricamente delgado. El gas sigue órbitas casi keplerianas y avanza en espiral hacia el interior.">Optically thick and geometrically thin. The gas follows nearly Keplerian orbits and spirals inwards.</p>
-      <p data-part="hot" class="on" data-es="En quiescencia, el flujo interno puede ser caliente, ópticamente delgado y geométricamente grueso (H/R ≈ 0,1–0,5).">In quiescence, the inner flow can be hot, optically thin and geometrically thick (H/R ≈ 0.1–0.5).</p>
+      <p data-part="hot" class="on" data-es="En quiescencia, el flujo interno puede ser caliente, ópticamente delgado y geométricamente grueso (H/R ≈ 0,1–0,5).">In quiescence, the inner flow can be hot, optically thin and geometrically thick (H/R ≈ 0.1–0.5).</p>
       <p data-part="bh" data-es="Una vez que el gas cruza el horizonte de sucesos, ya no puede escapar.">Once gas crosses the event horizon, it cannot escape.</p>
       <p data-part="jet" data-es="En el estado duro, los agujeros negros suelen lanzar chorros compactos, que se ven desde las ondas de radio hasta el infrarrojo.">In the hard state, black holes often launch compact jets, seen from radio to infrared wavelengths.</p>
       <p class="note" data-es="Dibujo a escala: razón de masas 0,06, inclinación 50°, una órbita de 7,75 h y un flujo inclinado 15°. El agujero negro está ampliado y el largo de los chorros es arbitrario.">Drawn to scale: mass ratio 0.06, inclination 50°, a 7.75 h orbit and a flow tilted by 15°. The black hole is enlarged and the length of the jets is arbitrary.</p></div>
@@ -700,8 +709,8 @@ window.CIELO = {"n":5830,"pos":"B0g5aEJEDjVNOGvB6zdVdKdRbockP4iKDTF6l7lS26cobAWR
 
   // Los totales, los años repetidos y el artículo de la portada salen de la lista: para sumar un artículo alcanza con agregarlo ahí
   {
-    const lists = all('ol.papers'), counts = [[all('.paper').length, lists[0].children.length], [lists[1].children.length]];
-    all('#papers .say, #papers .co>summary>u').forEach((el, i) => { const fill = s => { let k = 0; return s.replace(/\d+/g, n => counts[i][k++] ?? n); }; el.textContent = fill(el.textContent); el.dataset.es = fill(el.dataset.es); });
+    const lists = all('ol.papers'), counts = [[all('.paper').length], [lists[0].children.length], [lists[1].children.length]];
+    all('#papers .say>span, #papers .co>summary>u').forEach((el, i) => { const fill = s => { let k = 0; return s.replace(/\d+/g, n => counts[i][k++] ?? n); }; el.textContent = fill(el.textContent); el.dataset.es = fill(el.dataset.es); });
     lists.forEach(list => { let last = ''; all('.y', list).forEach(y => { y.classList.toggle('rep', y.textContent === last); last = y.textContent; }); });
     const newest = all('.paper[data-date]').sort((a, b) => b.dataset.date.localeCompare(a.dataset.date))[0], latest = $('.latest');
     if (newest && latest) {
@@ -923,7 +932,7 @@ window.CIELO = {"n":5830,"pos":"B0g5aEJEDjVNOGvB6zdVdKdRbockP4iKDTF6l7lS26cobAWR
         wave:x => { let s = .1; for (let n = Math.floor(x) - 1; n <= Math.floor(x); n++) s += (.4 + .38 * dice(n, 91)) * lump(x - n - .56 - .06 * dice(n, 92), .1, .24); return s; }},
       // El extremo débil del ciclo está en la fase 0. La banda es lo que pasa más rápido que lo que se puede dibujar a esta escala: órbitas y vaivén
       'a0620-super':{light:'v', bar:['One superorbital cycle', 'Un ciclo superorbital'], frac:.52, phone:.66, mean:.46, low:.2, high:.72, value:o => t(`${num(o.v)} days`, `${num(o.v)} días`), fact:o => t(`Brightens and dims every ${num(o.v)} days.`, `Su brillo sube y baja cada ${num(o.v)} días.`),
-        why:o => { const n = num(round(o.s / (items.find(q => q.k === 'a0620-orbit')?.s || 27908), 2)); return t(`Every ${num(o.v)} days, some ${n} orbits, it gets about 20% brighter and then dims again. A plausible cause: the hot inner flow is tilted and wobbles slowly.`, `Cada ${num(o.v)} días, unas ${n} órbitas, su brillo aumenta cerca de un 20 % y vuelve a bajar. Una causa plausible: el flujo interno y caliente está inclinado y cabecea despacio.`); },
+        why:o => { const n = num(round(o.s / (items.find(q => q.k === 'a0620-orbit')?.s || 27908), 2)); return t(`Every ${num(o.v)} days, some ${n} orbits, it gets about 20% brighter and then dims again. A plausible cause: the hot inner flow is tilted and wobbles slowly.`, `Cada ${num(o.v)} días, unas ${n} órbitas, su brillo aumenta cerca de un 20 % y vuelve a bajar. Una causa plausible: el flujo interno caliente está inclinado y cabecea despacio.`); },
         wave:x => .46 - .25 * cos(x), haze:x => .07 + .05 * (.5 - .5 * cos(x)) + .02 * rough(x * 7, 97)},
       // Cada punta es una órbita; su altura sigue el ciclo largo
       'lsi-super':{light:'r', bar:['One superorbital cycle', 'Un ciclo superorbital'], frac:.56, phone:.8, mean:.32, low:.1, high:.8, value:o => t(`${num(o.v)} days`, `${num(o.v)} días`),
